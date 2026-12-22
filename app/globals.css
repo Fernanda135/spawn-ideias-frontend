@@ -1,26 +1,199 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Light theme */
+@theme static {
+  --color-background-canvas: #f6f6f9;
+
+  --color-surface-default: #ffffff;
+  --color-surface-subtle: #f1f1f6;
+  --color-surface-muted: #e7e7ef;
+
+  --color-border-default: #e4e4ec;
+  --color-border-strong: #d6d6e2;
+
+  --color-text-primary: #17172e;
+  --color-text-secondary: #4e4f68;
+  --color-text-tertiary: #8a8ba3;
+  --color-text-on-brand: #ffffff;
+
+  --color-brand-primary: #7b3fe4;
+  --color-brand-primary-hover: #6a2fd2;
+  --color-brand-soft: #f2ebff;
+  --color-brand-on-soft: #6a2fd2;
+  --color-brand-mascot: #9a5cff;
+  --color-brand-link: #7b3fe4;
+  --color-brand-developer-tag: #e9ddff;
+
+  --color-accent-lime: #c4f758;
+  --color-accent-on-lime: #17172e;
+
+  --color-category-idea: #0e7c5a;
+  --color-category-idea-bg: #ddf5eb;
+  --color-category-update: #1f5fd1;
+  --color-category-update-bg: #e2ecff;
+  --color-category-complaint: #c2372b;
+  --color-category-complaint-bg: #fde6e3;
+
+  --color-feedback-success: #0e7c5a;
+  --color-feedback-success-bg: #ddf5eb;
+  --color-feedback-danger: #c2372b;
+  --color-feedback-danger-bg: #fde6e3;
+
+  --color-overlay-scrim: rgb(23 23 46 / 45%);
+
+  --color-avatar-mint: #c8f1e1;
+  --color-avatar-lavender: #ebddff;
+  --color-avatar-peach: #ffe0c2;
+  --color-avatar-sky: #cfefff;
+  --color-avatar-sand: #ffe7b8;
+  --color-avatar-coral: #ffd9cf;
+  --color-avatar-blue: #d9e6ff;
+  --color-avatar-apricot: #ffd6c2;
+  --color-avatar-gray: #e3e3ee;
+
+  --color-navigation-background: #2a1b5e;
+  --color-navigation-text: #d9d0f7;
+  --color-navigation-text-muted: #b9a8f0;
+  --color-navigation-active-bg: rgb(255 255 255 / 12%);
+  --color-navigation-active-text: #c4f758;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Dark theme */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-background-canvas: #121224;
+
+  --color-surface-default: #1b1b33;
+  --color-surface-subtle: #24243f;
+  --color-surface-muted: #2e2e4a;
+
+  --color-border-default: #2e2e4a;
+  --color-border-strong: #3a3a5a;
+
+  --color-text-primary: #ececf4;
+  --color-text-secondary: #a6a6c0;
+  --color-text-tertiary: #7c7d99;
+
+  --color-brand-primary-hover: #8c55ea;
+  --color-brand-soft: #2a2550;
+  --color-brand-on-soft: #c9beff;
+  --color-brand-link: #b69cff;
+  --color-brand-developer-tag: #2a2550;
+
+  --color-category-idea: #5be0a8;
+  --color-category-idea-bg: #12352b;
+  --color-category-update: #8ab4ff;
+  --color-category-update-bg: #1a2a4d;
+  --color-category-complaint: #ff9a8f;
+  --color-category-complaint-bg: #42201f;
+
+  --color-feedback-success: #5be0a8;
+  --color-feedback-success-bg: #12352b;
+  --color-feedback-danger: #ff9a8f;
+  --color-feedback-danger-bg: #42201f;
+
+  --color-overlay-scrim: rgb(0 0 0 / 60%);
+
+  --color-avatar-mint: #1e4a3d;
+  --color-avatar-lavender: #3a2f63;
+  --color-avatar-peach: #4d3523;
+  --color-avatar-sky: #1e3f52;
+  --color-avatar-sand: #4a3d1e;
+  --color-avatar-coral: #4d2a24;
+  --color-avatar-blue: #24324f;
+  --color-avatar-apricot: #4d3020;
+  --color-avatar-gray: #34344d;
+
+  --color-navigation-background: #1e1840;
+  --color-navigation-text-muted: #a99bdb;
+  --color-navigation-active-bg: rgb(255 255 255 / 10%);
 }
 
-@media (prefers-color-scheme: dark) {
+@utility bg-auth {
+  background:
+    linear-gradient(
+      to top right,
+      rgb(154 92 255 / 55%),
+      rgb(154 92 255 / 0%) 50%,
+      rgb(154 92 255 / 27.5%)
+    ),
+    var(--color-navigation-background);
+}
+
+@theme {
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-heading: var(--font-bricolage-grotesque), system-ui, sans-serif;
+}
+
+@utility type-large {
+  font: 800 1.875rem/2.25rem var(--font-heading);
+}
+@utility type-medium {
+  font: 700 1.25rem/1.625rem var(--font-heading);
+}
+@utility type-title {
+  font: 700 1.0625rem/1.5rem var(--font-sans); 
+}
+@utility type-body {
+  font: 500 0.875rem/1.375rem var(--font-sans); 
+}
+@utility type-label {
+  font: 700 0.875rem/1.25rem var(--font-sans); 
+}
+@utility type-meta {
+  font: 600 0.8125rem/1.125rem var(--font-sans); 
+}
+@utility type-caption {
+  font: 600 0.75rem/1rem var(--font-sans); 
+}
+@utility type-display {
+  font: 800 2.75rem/3.125rem var(--font-heading); 
+}
+@utility type-display-small {
+  font: 800 1.625rem/1.9375rem var(--font-heading); 
+}
+@utility type-lead {
+  font: 500 1.0625rem/1.6875rem var(--font-sans); 
+}
+@utility type-stat {
+  font: 800 1.5rem/normal var(--font-heading); 
+}
+
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    color-scheme: light;
+  }
+
+  body {
+    @apply type-body;
+    background: var(--color-background-canvas);
+    color: var(--color-text-primary);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Grade sutil sobre o bg-auth. */
+@utility bg-auth-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 4%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 4%) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* A página não rola atrás de um modal ou folha aberta. */
+@layer base {
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
 }
