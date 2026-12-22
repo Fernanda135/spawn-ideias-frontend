@@ -1,0 +1,96 @@
+import { ArrowLeft, Plus, Search } from "lucide-react";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { Avatar } from "@/components/ui/avatar";
+import { buttonClasses } from "@/components/ui/button";
+import { Logo } from "@/components/ui/logo";
+import { ROUTES } from "@/lib/routes";
+import type { Person } from "@/lib/types";
+import { ThemeToggle } from "./theme-toggle";
+
+const BAR_CLASSES =
+  "flex items-center border-b border-border-default bg-surface-default";
+const PLAIN_ICON_CLASSES =
+  "flex size-10 items-center justify-center rounded-[10px] hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-brand-primary [&_svg]:size-5";
+
+export function SearchForm() {
+  return (
+    <form role="search" action={ROUTES.search} className="relative w-full max-w-120">
+      <Search
+        aria-hidden
+        className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-text-secondary"
+      />
+      <input
+        type="search"
+        name="q"
+        aria-label="Buscar jogos, publicações ou desenvolvedores"
+        placeholder="Buscar jogos, publicações ou desenvolvedores"
+        className="h-10 w-full rounded-[10px] bg-surface-subtle pr-3 pl-9.5 placeholder:text-text-tertiary focus-visible:outline-2 focus-visible:outline-brand-primary max-sm:text-base"
+      />
+    </form>
+  );
+}
+
+export function TopBar({ user }: { user: Person }) {
+  return (
+    <header className={`${BAR_CLASSES} gap-3 px-6 py-3`}>
+      <SearchForm />
+      <Link
+        href={ROUTES.newPost}
+        className={buttonClasses({
+          variant: "accent",
+          className: "ml-auto shrink-0",
+        })}
+      >
+        <Plus aria-hidden />
+        Nova publicação
+      </Link>
+      <ThemeToggle />
+      <Link
+        href={ROUTES.profile}
+        aria-label="Meu perfil"
+        className="rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+      >
+        <Avatar person={user} />
+      </Link>
+    </header>
+  );
+}
+
+/** Barra do celular nas telas principais. */
+export function MobileTopBar() {
+  return (
+    <header className={`${BAR_CLASSES} h-14 px-4`}>
+      <Link href={ROUTES.home} className="mr-auto">
+        <Logo className="w-21" />
+      </Link>
+      <Link
+        href={ROUTES.search}
+        aria-label="Buscar"
+        className={PLAIN_ICON_CLASSES}
+      >
+        <Search aria-hidden />
+      </Link>
+      <ThemeToggle className="border-transparent" />
+    </header>
+  );
+}
+
+type MobilePageBarProps = {
+  title: string;
+  backHref: string;
+  action?: ReactNode;
+};
+
+/** Barra do celular nas telas internas, com voltar e título. */
+export function MobilePageBar({ title, backHref, action }: MobilePageBarProps) {
+  return (
+    <header className={`${BAR_CLASSES} h-14 gap-1 px-2`}>
+      <Link href={backHref} aria-label="Voltar" className={PLAIN_ICON_CLASSES}>
+        <ArrowLeft aria-hidden />
+      </Link>
+      <h1 className="type-title mr-auto truncate font-sans">{title}</h1>
+      {action}
+    </header>
+  );
+}
