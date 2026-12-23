@@ -38,6 +38,19 @@ const WORDMARK = [
   { x: 154, y: 28, d: LETTER_S },
 ];
 
+/** Só o mascote da marca, sempre verde-limão. É decorativo: fica oculto para leitores de tela. */
+export function Mascot({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      viewBox={`0 0 ${MASCOT[0].length * PIXEL} ${MASCOT.length * PIXEL}`}
+      aria-hidden
+      className={className}
+    >
+      <path d={MASCOT_PATH} className="fill-accent-lime" shapeRendering="crispEdges" />
+    </svg>
+  );
+}
+
 /** O nome herda a cor do texto; o mascote é sempre verde-limão. */
 export function Logo({ className = "" }: { className?: string }) {
   return (
