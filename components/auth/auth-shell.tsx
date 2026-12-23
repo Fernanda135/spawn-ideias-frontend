@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Logo } from "@/components/ui/logo";
 
 type AuthShellProps = {
-  /** No celular, mostra só a logo, deixando espaço para formulários longos. */
+  /** no celular mostra só a logo deixando espaço para o formulário */
   compact?: boolean;
   children: ReactNode;
 };
@@ -11,7 +11,7 @@ type AuthShellProps = {
 export function AuthShell({ compact = false, children }: AuthShellProps) {
   return (
     <div className="flex flex-1 flex-col bg-surface-default lg:flex-row">
-      <div className="bg-auth relative overflow-hidden px-6 py-8 text-text-on-brand max-lg:rounded-b-3xl lg:w-[51.4%] lg:px-16 lg:py-18">
+      <div className="bg-auth relative overflow-hidden px-6 py-8 text-text-on-brand max-lg:rounded-b-3xl lg:max-h-dvh lg:w-[51.4%] lg:px-16 lg:py-18">
         <div aria-hidden className="bg-auth-grid absolute inset-0" />
         <div className="relative">
           <Logo className="w-29.5 lg:w-43.5" />
@@ -25,7 +25,7 @@ export function AuthShell({ compact = false, children }: AuthShellProps) {
             Os desenvolvedores leem e respondem.
           </p>
           <Image
-            src="/auth-preview.webp"
+            src="/auth-preview.png"
             alt=""
             width={593}
             height={445}
