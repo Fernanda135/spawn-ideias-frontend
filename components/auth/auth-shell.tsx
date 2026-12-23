@@ -10,8 +10,8 @@ type AuthShellProps = {
 
 export function AuthShell({ compact = false, children }: AuthShellProps) {
   return (
-    <div className="flex flex-1 flex-col bg-surface-default lg:flex-row">
-      <div className="bg-auth relative overflow-hidden px-6 py-8 text-text-on-brand max-lg:rounded-b-3xl lg:max-h-dvh lg:w-[51.4%] lg:px-16 lg:py-18">
+    <div className="flex h-dvh flex-col bg-surface-default lg:flex-row">
+      <div className="bg-auth relative shrink-0 overflow-hidden px-6 py-8 text-text-on-brand max-lg:rounded-b-3xl lg:w-[51.4%] lg:px-16 lg:py-18">
         <div aria-hidden className="bg-auth-grid absolute inset-0" />
         <div className="relative">
           <Logo className="w-29.5 lg:w-43.5" />
@@ -34,7 +34,8 @@ export function AuthShell({ compact = false, children }: AuthShellProps) {
           />
         </div>
       </div>
-      <main className="flex flex-1 items-start justify-center px-6 py-8 lg:items-center">
+      {/* Só o formulário rola; o painel fica parado. */}
+      <main className="flex min-h-0 flex-1 items-start justify-center overflow-y-auto px-6 py-8 lg:items-center-safe">
         <div className="w-full max-w-100">{children}</div>
       </main>
     </div>
