@@ -9,6 +9,7 @@ import { Field } from "@/components/ui/field";
 import { PasswordField } from "@/components/ui/password-field";
 import { TextAreaField, TextField } from "@/components/ui/text-field";
 import { UploadField } from "@/components/ui/upload-field";
+import { PASSWORD_HINT } from "@/lib/password";
 import type { UserRole } from "@/lib/types";
 import { AuthCard } from "./auth-card";
 import { RolePicker } from "./role-picker";
@@ -63,7 +64,7 @@ export function RegisterForm() {
           label="Senha"
           autoComplete="new-password"
           required
-          hint="Pelo menos 8 caracteres, com uma letra e um número"
+          hint={PASSWORD_HINT}
           error={errors.password}
         />
         <UploadField

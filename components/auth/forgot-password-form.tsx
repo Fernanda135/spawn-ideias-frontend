@@ -1,12 +1,16 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useRef } from "react";
 import { requestPasswordReset } from "@/app/(auth)/actions";
 import type { ForgotPasswordState } from "@/app/(auth)/actions";
-import { Alert } from "@/components/ui/alert";
-import { Button } from "@/components/ui/button";
+import { Button, buttonClasses } from "@/components/ui/button";
 import { TextField } from "@/components/ui/text-field";
-import { AuthCard } from "./auth-card";
+import {
+  FOOTER_LINK_CLASSES,
+  RecoveryCard,
+  RecoveryFooter,
+} from "./recovery-card";
 import { useFocusFirstError } from "./use-focus-first-error";
 
 const INITIAL_STATE: ForgotPasswordState = {};
@@ -19,11 +23,48 @@ export function ForgotPasswordForm() {
   const formRef = useRef<HTMLFormElement>(null);
   useFocusFirstError(formRef, state);
 
+  if (state.sentTo) {
+    return (
+      <RecoveryCard
+        title="Confira seu e-mail"
+        subtitle={`Enviamos um link para ${state.sentTo}. Ele vale por 30 minutos.`}
+      >
+        <Link
+          href="/login"
+          className={buttonClasses({ variant: "outline", className: "w-full" })}
+        >
+          Voltar para o login
+        </Link>
+        <form action={formAction}>
+          <input type="hidden" name="email" value={state.sentTo} />
+          <input type="hidden" name="resend" value="1" />
+          <RecoveryFooter>
+            Não chegou?{" "}
+            <button
+              type="submit"
+              disabled={isPending}
+              className={`${FOOTER_LINK_CLASSES} disabled:cursor-wait disabled:opacity-60`}
+            >
+              {isPending ? "Reenviando..." : "Reenviar link"}
+            </button>
+          </RecoveryFooter>
+          <p
+            role="status"
+            className="type-meta mt-2 text-center text-feedback-success"
+          >
+            {state.resends
+              ? "Link reenviado. Confira também a caixa de spam."
+              : ""}
+          </p>
+        </form>
+      </RecoveryCard>
+    );
+  }
+
   return (
-    <AuthCard
-      title="Esqueci minha senha"
-      subtitle="Informe seu e-mail e enviaremos um link para criar uma nova senha."
-      footer={{ text: "Lembrou a senha?", label: "Entrar", href: "/login" }}
+    <RecoveryCard
+      title="Recuperar senha"
+      subtitle="Informe o e-mail da sua conta. Vamos enviar um link para criar uma senha nova."
     >
       <form
         ref={formRef}
@@ -31,12 +72,6 @@ export function ForgotPasswordForm() {
         noValidate
         className="flex flex-col gap-5"
       >
-        {state.sentTo && (
-          <Alert tone="success">
-            Se existir uma conta com {state.sentTo}, o link chega em alguns
-            minutos. Confira também a caixa de spam.
-          </Alert>
-        )}
         <TextField
           name="email"
           type="email"
@@ -48,13 +83,15 @@ export function ForgotPasswordForm() {
           error={state.error}
         />
         <Button type="submit" disabled={isPending}>
-          {isPending
-            ? "Enviando..."
-            : state.sentTo
-              ? "Enviar de novo"
-              : "Enviar link"}
+          {isPending ? "Enviando..." : "Enviar link"}
         </Button>
       </form>
-    </AuthCard>
+      <RecoveryFooter>
+        Lembrou a senha?{" "}
+        <Link href="/login" className={FOOTER_LINK_CLASSES}>
+          Voltar para o login
+        </Link>
+      </RecoveryFooter>
+    </RecoveryCard>
   );
 }

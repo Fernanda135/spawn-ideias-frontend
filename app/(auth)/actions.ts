@@ -3,6 +3,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { SESSION_COOKIE, SESSION_MAX_AGE } from "@/lib/session";
+import { isValidPassword } from "@/lib/password";
 import type { UserRole } from "@/lib/types";
 
 export type AuthFormState = {
@@ -25,7 +26,6 @@ export type AuthFormState = {
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // Com ou sem https://, como lumenstudio.com ou https://lumenstudio.com/jogos.
 const SITE_PATTERN = /^(https?:\/\/)?[^\s/.]+(\.[^\s/.]+)+(\/\S*)?$/i;
-const MIN_PASSWORD_LENGTH = 8;
 const PHOTO_TYPES = ["image/png", "image/jpeg"];
 const MAX_PHOTO_BYTES = 2 * 1024 * 1024;
 
@@ -44,12 +44,8 @@ function validateEmail(email: string) {
 // nem conferida. Com a API pronta, chame-a antes de createSession() e guarde
 // no cookie o token que ela devolver.
 function validatePassword(password: string) {
-  if (
-    password.length < MIN_PASSWORD_LENGTH ||
-    !/[a-z]/i.test(password) ||
-    !/\d/.test(password)
-  ) {
-    return `Use pelo menos ${MIN_PASSWORD_LENGTH} caracteres, com uma letra e um número.`;
+  if (!isValidPassword(password)) {
+    return "Use pelo menos 8 caracteres, com uma letra e um número.";
   }
 }
 
@@ -132,19 +128,50 @@ export type ForgotPasswordState = {
   error?: string;
   /** E-mail para o qual o link foi pedido, depois de um envio aceito. */
   sentTo?: string;
+  /** Quantas vezes o link foi reenviado, para avisar a cada reenvio. */
+  resends?: number;
 };
 
 // Envio simulado: ainda não há backend. Com a API pronta, peça a ela o e-mail
 // de recuperação aqui. A resposta é a mesma exista a conta ou não, para não
 // revelar quem tem cadastro.
 export async function requestPasswordReset(
-  _state: ForgotPasswordState,
+  state: ForgotPasswordState,
   formData: FormData,
 ): Promise<ForgotPasswordState> {
   const email = readField(formData, "email").trim();
   const error = validateEmail(email);
   if (error) return { email, error };
-  return { email, sentTo: email };
+  const isResend = readField(formData, "resend") === "1";
+  return {
+    email,
+    sentTo: email,
+    resends: isResend ? (state.resends ?? 0) + 1 : 0,
+  };
+}
+
+export type ResetPasswordState = {
+  errors: { password?: string; confirmation?: string };
+  done?: boolean;
+};
+
+// Troca simulada: ainda não há backend. Com a API pronta, envie a ela o token
+// do link junto com a nova senha; se o token tiver vencido, devolva um erro.
+export async function resetPassword(
+  _state: ResetPasswordState,
+  formData: FormData,
+): Promise<ResetPasswordState> {
+  const password = readField(formData, "password");
+  const confirmation = readField(formData, "confirmation");
+  const errors = {
+    password: validatePassword(password),
+    confirmation:
+      confirmation === password
+        ? undefined
+        : "As duas senhas precisam ser iguais.",
+  };
+  if (errors.password || errors.confirmation) return { errors };
+  return { errors: {}, done: true };
 }
 
 export async function logout() {
