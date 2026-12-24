@@ -3,6 +3,10 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
+  experimental: {
+    // A foto do cadastro pode ter até 2 MB; o limite padrão é 1 MB.
+    serverActions: { bodySizeLimit: "3mb" },
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {
