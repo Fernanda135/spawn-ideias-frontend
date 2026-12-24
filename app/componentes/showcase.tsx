@@ -43,10 +43,6 @@ const POST: Post = {
   title: "Modo cooperativo local com tela dividida para dois jogadores",
   body: "Jogo com meu irmão no mesmo sofá e a gente sente falta de dividir a run. Poderia ter vida compartilhada e loot separado para não virar briga.",
   game: GAME,
-  developerReply: {
-    developer: LUMEN,
-    body: "O cooperativo local está em desenvolvimento.",
-  },
   likes: 1204,
   liked: true,
   comments: 148,
@@ -58,7 +54,6 @@ const IDEA: Post = {
   title: "Jogo de administrar um fliperama dos anos 90",
   body: "Você compra máquinas usadas, conserta placas e organiza campeonatos.",
   game: undefined,
-  developerReply: undefined,
   suggestedGenre: "Simulação",
   liked: false,
 };
