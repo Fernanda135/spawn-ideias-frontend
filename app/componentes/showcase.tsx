@@ -210,7 +210,7 @@ export function Showcase() {
             onDelete={askDelete}
           />
           <PostCard post={POST} />
-          <PostCard post={IDEA} onShare={() => {}} />
+          <PostCard post={IDEA} />
         </div>
         <Comment
           author={{ name: "Rafael Beta", initials: "RB", tone: "coral" }}
