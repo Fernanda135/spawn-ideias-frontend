@@ -34,8 +34,6 @@ export function RolePicker({ name, value, onChange }: RolePickerProps) {
                 type="radio"
                 name={name}
                 value={option.role}
-                // defaultChecked, e não checked: quando o React limpa o formulário
-                // depois do envio, o rádio volta para a opção escolhida.
                 defaultChecked={option.role === value}
                 onChange={() => onChange(option.role)}
                 className="size-3.5 shrink-0 appearance-none rounded-full border-[1.5px] border-text-tertiary outline-none checked:border-[4.5px] checked:border-current"

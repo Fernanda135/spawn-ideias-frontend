@@ -1,21 +1,11 @@
-const PIXEL = 5.24;
-const MASCOT = [
-  "..#...#..",
-  "...#.#...",
-  "#.#####.#",
-  "#.#.#.#.#",
-  ".#######.",
-  "..#####..",
-  "...#.#...",
-  "..#...#..",
-];
-
-const MASCOT_PATH = MASCOT.flatMap((row, y) =>
-  [...row.matchAll(/#+/g)].map(
-    ({ 0: run, index }) =>
-      `M${(index * PIXEL).toFixed(2)} ${(y * PIXEL).toFixed(2)}h${(run.length * PIXEL).toFixed(2)}v${PIXEL}h${(-run.length * PIXEL).toFixed(2)}z`,
-  ),
-).join("");
+// Mascote da marca, desenhado numa grade de 128×128.
+const MASCOT_PATH =
+  "M30.47 104.24h13.39v13.39H30.47zm53.57 0h13.39v13.39H84.04z" +
+  "M30.48 10.51h13.39V23.9H30.48zm53.56 0h13.39V23.9H84.04z" +
+  "M97.46 64.08V37.3H84.04V23.9H70.65v13.4H57.26V23.9H43.87v13.4H30.48v26.78H17.09v13.39h13.39v13.4h13.39v13.38h13.39V90.87h13.39v13.38h13.39V90.87h13.42v-13.4h13.37V64.08zm-40.21 0H43.86V50.69h13.39zm26.78 0H70.64V50.69h13.39z" +
+  "M110.82 37.29h13.4v26.8h-13.4zM3.7 37.28h13.4v26.8H3.7z";
+// Área ocupada pelo desenho dentro da grade (x, y, largura, altura).
+const MASCOT_BOX = "3.7 10.51 120.52 107.12";
 
 const LETTER_S =
   "M19 6h-5V4H5v3h11a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3v-3h5v2h9v-3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3h13a3 3 0 0 1 3 3z";
@@ -42,11 +32,11 @@ const WORDMARK = [
 export function Mascot({ className = "" }: { className?: string }) {
   return (
     <svg
-      viewBox={`0 0 ${MASCOT[0].length * PIXEL} ${MASCOT.length * PIXEL}`}
+      viewBox={MASCOT_BOX}
       aria-hidden
       className={className}
     >
-      <path d={MASCOT_PATH} className="fill-accent-lime" shapeRendering="crispEdges" />
+      <path d={MASCOT_PATH} className="fill-accent-lime" fillRule="evenodd" shapeRendering="crispEdges" />
     </svg>
   );
 }
@@ -63,7 +53,8 @@ export function Logo({ className = "" }: { className?: string }) {
       <path
         d={MASCOT_PATH}
         className="fill-accent-lime"
-        transform="translate(0 2)"
+        fillRule="evenodd"
+        transform="translate(-1.44 -1.5) scale(0.39)"
         shapeRendering="crispEdges"
       />
       {WORDMARK.map(({ x, y, d }) => (

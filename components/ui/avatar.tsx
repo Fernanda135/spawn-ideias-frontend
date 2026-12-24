@@ -23,11 +23,9 @@ const SIZES = {
 type AvatarProps = {
   person: Person;
   size?: keyof typeof SIZES;
-  /** Jogadores usam círculo; desenvolvedores, quadrado. */
   shape?: "circle" | "square";
 };
 
-/** Decorativo: use sempre perto do nome da pessoa. */
 export function Avatar({ person, size = "sm", shape = "circle" }: AvatarProps) {
   const { box, square } = SIZES[size];
   return (

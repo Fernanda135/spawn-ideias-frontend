@@ -10,13 +10,11 @@ type ManagedGameCardProps = {
   description: string;
   suggestions: number;
   complaints: number;
-  /** Publicações que o desenvolvedor ainda não comentou. */
   unanswered: number;
   onEdit: () => void;
   onDelete: () => void;
 };
 
-/** Cartão de "Meus jogos", na visão do desenvolvedor. */
 export function ManagedGameCard({
   game,
   description,

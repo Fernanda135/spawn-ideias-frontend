@@ -1,7 +1,5 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
-import { Avatar } from "@/components/ui/avatar";
-import type { Game, Person } from "@/lib/types";
+import type { Game } from "@/lib/types";
 
 export function GameReference({ game }: { game: Game }) {
   return (
@@ -32,20 +30,3 @@ export function SuggestedGenre({ genre }: { genre: string }) {
   );
 }
 
-type DeveloperReplyProps = { developer: Person; children: ReactNode };
-
-/** Resumo da resposta do desenvolvedor, exibido dentro da publicação. */
-export function DeveloperReply({ developer, children }: DeveloperReplyProps) {
-  return (
-    <div className="flex items-start gap-2.5 rounded-xl border border-brand-developer-tag bg-brand-soft px-3 py-2.5">
-      <Avatar person={developer} size="xs" shape="square" />
-      <div className="min-w-0">
-        <p className="type-meta">
-          {developer.name}{" "}
-          <span className="ml-1 text-brand-link">Desenvolvedor do jogo</span>
-        </p>
-        <p className="type-meta text-text-secondary">{children}</p>
-      </div>
-    </div>
-  );
-}

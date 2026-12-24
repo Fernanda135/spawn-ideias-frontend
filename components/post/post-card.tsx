@@ -3,7 +3,6 @@
 import { MessageSquare, Pencil, Share2, Trash2 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import Image from "next/image";
-import type { ReactNode } from "react";
 import { Avatar } from "@/components/ui/avatar";
 import { LikeButton } from "@/components/ui/like-button";
 import { CategoryTag } from "@/components/ui/tag";
@@ -27,18 +26,13 @@ export type Post = {
 
 type PostCardProps = {
   post: Post;
-  /** Resposta do desenvolvedor, quando houver. */
-  reply?: ReactNode;
-  // Cada ação só aparece quando a função correspondente é passada.
   onEdit?: () => void;
   onDelete?: () => void;
   onShare?: () => void;
 };
 
-/** Adapta-se à largura de onde está (e não à da janela), via @container. */
 export function PostCard({
   post,
-  reply,
   onEdit,
   onDelete,
   onShare,
@@ -77,7 +71,6 @@ export function PostCard({
 
         {post.game && <GameReference game={post.game} />}
         {post.suggestedGenre && <SuggestedGenre genre={post.suggestedGenre} />}
-        {reply}
 
         <footer className="flex items-center gap-2.5 @xl:gap-5">
           <LikeButton

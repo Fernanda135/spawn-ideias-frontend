@@ -10,7 +10,6 @@ import { CategoryPicker } from "@/components/post/category-picker";
 import { Comment } from "@/components/post/comment";
 import { PostCard } from "@/components/post/post-card";
 import type { Post } from "@/components/post/post-card";
-import { DeveloperReply } from "@/components/post/post-parts";
 import { Alert } from "@/components/ui/alert";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -44,6 +43,10 @@ const POST: Post = {
   title: "Modo cooperativo local com tela dividida para dois jogadores",
   body: "Jogo com meu irmão no mesmo sofá e a gente sente falta de dividir a run. Poderia ter vida compartilhada e loot separado para não virar briga.",
   game: GAME,
+  developerReply: {
+    developer: LUMEN,
+    body: "O cooperativo local está em desenvolvimento.",
+  },
   likes: 1204,
   liked: true,
   comments: 148,
@@ -55,6 +58,7 @@ const IDEA: Post = {
   title: "Jogo de administrar um fliperama dos anos 90",
   body: "Você compra máquinas usadas, conserta placas e organiza campeonatos.",
   game: undefined,
+  developerReply: undefined,
   suggestedGenre: "Simulação",
   liked: false,
 };
@@ -210,14 +214,7 @@ export function Showcase() {
             onEdit={() => {}}
             onDelete={askDelete}
           />
-          <PostCard
-            post={POST}
-            reply={
-              <DeveloperReply developer={LUMEN}>
-                O cooperativo local está em desenvolvimento.
-              </DeveloperReply>
-            }
-          />
+          <PostCard post={POST} />
           <PostCard post={IDEA} onShare={() => {}} />
         </div>
         <Comment

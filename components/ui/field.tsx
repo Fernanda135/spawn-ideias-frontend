@@ -16,12 +16,9 @@ export type ControlProps = {
   "aria-describedby"?: string;
 };
 
-// 16px no celular evita o zoom automático do iOS ao focar o campo.
-// O anel interno engrossa a borda sem deslocar o conteúdo.
 const CONTROL_CLASSES =
   "w-full min-h-12 rounded-[10px] border border-border-strong bg-surface-default px-3.5 text-text-primary outline-none placeholder:text-text-tertiary focus:border-brand-primary focus:ring-1 focus:ring-brand-primary focus:ring-inset aria-invalid:border-feedback-danger aria-invalid:ring-1 aria-invalid:ring-feedback-danger aria-invalid:ring-inset disabled:opacity-60 max-sm:text-base";
 
-/** Rótulo, dica e erro comuns a todos os campos. */
 export function Field({
   label,
   optional,

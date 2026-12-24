@@ -1,7 +1,6 @@
 import type { ComponentProps } from "react";
 
 type IconButtonProps = Omit<ComponentProps<"button">, "aria-label"> & {
-  /** Nome lido pelos leitores de tela, já que o botão só tem ícone. */
   label: string;
   filled?: boolean;
 };

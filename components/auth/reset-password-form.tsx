@@ -65,7 +65,6 @@ export function ResetPasswordForm() {
         noValidate
         className="flex flex-col gap-5"
       >
-        {/* Só o token depende da URL; o resto do card vem pronto do servidor. */}
         <Suspense>
           <TokenInput />
         </Suspense>

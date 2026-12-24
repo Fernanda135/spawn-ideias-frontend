@@ -57,7 +57,6 @@ export function TopBar({ user }: { user: Person }) {
   );
 }
 
-/** Barra do celular nas telas principais. */
 export function MobileTopBar() {
   return (
     <header className={`${BAR_CLASSES} h-14 px-4`}>
@@ -82,7 +81,6 @@ type MobilePageBarProps = {
   action?: ReactNode;
 };
 
-/** Barra do celular nas telas internas, com voltar e título. */
 export function MobilePageBar({ title, backHref, action }: MobilePageBarProps) {
   return (
     <header className={`${BAR_CLASSES} h-14 gap-1 px-2`}>

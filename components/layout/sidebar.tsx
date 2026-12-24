@@ -20,7 +20,6 @@ type SidebarProps = {
   following: (Person & { href: string })[];
 };
 
-/** Navegação do desktop. Ocupa a altura do elemento pai. */
 export function Sidebar({ role, following }: SidebarProps) {
   return (
     <aside className="flex h-full w-58 shrink-0 flex-col overflow-y-auto bg-navigation-background px-2.5 py-4">

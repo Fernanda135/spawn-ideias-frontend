@@ -13,7 +13,6 @@ type DialogProps = {
   children: ReactNode;
 };
 
-// O <dialog> nativo já prende o foco, fecha no Esc e devolve o foco ao sair.
 function Dialog({
   open,
   onClose,
@@ -40,7 +39,6 @@ function Dialog({
         event.preventDefault();
         onClose();
       }}
-      // O conteúdo cobre o <dialog> inteiro: clique nele mesmo é clique no fundo.
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -56,7 +54,6 @@ type ModalProps = {
   onClose: () => void;
   title: string;
   children?: ReactNode;
-  /** Botões do rodapé, com a ação principal por último. */
   actions?: ReactNode;
 };
 

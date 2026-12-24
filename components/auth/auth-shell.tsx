@@ -3,9 +3,7 @@ import type { ReactNode } from "react";
 import { Logo } from "@/components/ui/logo";
 
 type AuthShellProps = {
-  /** No celular, mostra só a logo, deixando espaço para formulários longos. */
   compact?: boolean;
-  /** Formulário mais largo, para o cadastro. */
   wide?: boolean;
   children: ReactNode;
 };
@@ -40,7 +38,7 @@ export function AuthShell({
           />
         </div>
       </div>
-      {/* só o formulário rola; o painel fica parado. */}
+      {/* só o formulário rola o painel fica parado */}
       <main className="flex min-h-0 flex-1 items-start justify-center overflow-y-auto px-6 py-8 lg:items-center-safe">
         <div className={`w-full ${wide ? "max-w-120" : "max-w-100"}`}>
           {children}

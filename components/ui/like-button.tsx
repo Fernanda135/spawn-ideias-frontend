@@ -10,7 +10,6 @@ const STYLES = {
     on: "bg-brand-soft",
     off: "bg-surface-subtle",
   },
-  // Pílula em espaço estreito e simples no largo, conforme o @container pai.
   responsive: {
     base: "min-h-7.5 rounded-lg px-2.5 @xl:min-h-6 @xl:bg-transparent @xl:px-0",
     on: "bg-brand-soft",
@@ -19,7 +18,6 @@ const STYLES = {
 };
 
 type LikeButtonProps = {
-  /** Total de curtidas, já contando a da própria pessoa se `initialLiked`. */
   initialCount: number;
   initialLiked?: boolean;
   variant?: keyof typeof STYLES;

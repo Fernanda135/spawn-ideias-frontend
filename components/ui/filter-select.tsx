@@ -4,7 +4,6 @@ import type { SelectOption } from "./select-field";
 type FilterSelectProps = {
   label: string;
   options: SelectOption[];
-  /** Vazio significa sem filtro. */
   value: string;
   onChange: (value: string) => void;
 };

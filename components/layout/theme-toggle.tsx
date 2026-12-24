@@ -10,9 +10,7 @@ function toggleTheme() {
   root.dataset.theme = theme;
   try {
     localStorage.setItem(THEME_STORAGE_KEY, theme);
-  } catch {
-    // Sem armazenamento (navegação privada), o tema vale só nesta visita.
-  }
+  } catch {}
 }
 
 export function ThemeToggle({ className }: { className?: string }) {

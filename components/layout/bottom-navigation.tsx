@@ -11,7 +11,6 @@ import { ROUTES } from "@/lib/routes";
 import type { UserRole } from "@/lib/types";
 import { BottomNavLink } from "./nav-link";
 
-/** Navegação do celular. Quem a usa decide se ela fica fixa no rodapé. */
 export function BottomNavigation({ role }: { role: UserRole }) {
   return (
     <nav

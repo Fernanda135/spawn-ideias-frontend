@@ -15,7 +15,6 @@ const FOLLOWING = [
   { name: "Vela Jogos", initials: "VJ", href: "/desenvolvedores/vela-jogos" },
 ];
 
-/** Catálogo dos componentes, com dados de exemplo. */
 export default function ComponentsPage() {
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 py-10">

@@ -5,7 +5,6 @@ type TabsProps<T extends string> = {
   onChange: (value: T) => void;
 };
 
-/** Alterna a ordenação ou o recorte de uma mesma lista. */
 export function Tabs<T extends string>({
   label,
   items,

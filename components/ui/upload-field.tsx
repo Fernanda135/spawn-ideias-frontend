@@ -11,7 +11,6 @@ type UploadFieldProps = {
   name: string;
   label: string;
   optional?: boolean;
-  /** Erro vindo de fora, como a validação do servidor. */
   error?: string;
   onChange?: (file: File | null) => void;
 };
@@ -29,7 +28,7 @@ export function UploadField({
   const inputRef = useRef<HTMLInputElement>(null);
   const [fileName, setFileName] = useState<string>();
   const [localError, setError] = useState<string>();
-  // Escolher outro arquivo some com o erro do servidor.
+
   const [showExternal, setShowExternal] = useState(true);
   const [lastExternal, setLastExternal] = useState(externalError);
   if (externalError !== lastExternal) {
@@ -38,8 +37,6 @@ export function UploadField({
   }
   const error = localError ?? (showExternal ? externalError : undefined);
 
-  // Quando o formulário é limpo (o React faz isso depois de cada envio), o
-  // arquivo some do campo; o nome mostrado precisa sumir junto.
   useEffect(() => {
     const form = inputRef.current?.form;
     if (!form) return;

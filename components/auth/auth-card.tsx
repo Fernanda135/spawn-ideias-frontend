@@ -6,7 +6,6 @@ type AuthCardProps = {
   title: string;
   subtitle: string;
   children: ReactNode;
-  /** Link abaixo do card, como "Já tem conta? Entrar". */
   footer: { text: string; label: string; href: Route };
 };
 
@@ -14,7 +13,6 @@ type AuthCardProps = {
 export function AuthCard({ title, subtitle, children, footer }: AuthCardProps) {
   return (
     <>
-      {/* No celular o formulário fica direto na tela; o card aparece a partir do sm. */}
       <div className="sm:rounded-2xl sm:border sm:border-border-default sm:bg-surface-default sm:p-7">
         <h1 className="type-large sm:text-center">{title}</h1>
         <p className="mt-2 mb-6 text-text-secondary sm:text-center">

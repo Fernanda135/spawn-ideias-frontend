@@ -7,7 +7,6 @@ const VARIANTS = {
     "border border-border-strong bg-surface-default text-text-primary hover:bg-surface-subtle",
   soft: "bg-brand-soft text-brand-on-soft hover:brightness-95",
   ghost: "text-text-secondary hover:bg-surface-subtle",
-  // O vermelho é fixo: no tema escuro, feedback-danger é claro demais para texto branco.
   danger: "bg-[#c2372b] text-text-on-brand hover:brightness-90",
 };
 
@@ -22,7 +21,6 @@ type ButtonStyle = {
   className?: string;
 };
 
-/** Para dar aparência de botão a um <Link>. */
 export function buttonClasses({
   variant = "primary",
   size = "md",

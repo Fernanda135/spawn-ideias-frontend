@@ -24,7 +24,6 @@ export type AuthFormState = {
 };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-// Com ou sem https://, como lumenstudio.com ou https://lumenstudio.com/jogos.
 const SITE_PATTERN = /^(https?:\/\/)?[^\s/.]+(\.[^\s/.]+)+(\/\S*)?$/i;
 const PHOTO_TYPES = ["image/png", "image/jpeg"];
 const MAX_PHOTO_BYTES = 2 * 1024 * 1024;
@@ -97,7 +96,7 @@ export async function register(
   const name = readField(formData, "name").trim();
   const email = readField(formData, "email").trim();
   const password = readField(formData, "password");
-  // Bio e site só existem no cadastro de desenvolvedor.
+  // bio e site só existem no cadastro de desenvolvedor
   const bio = isDeveloper ? readField(formData, "bio").trim() : "";
   const site = isDeveloper ? readField(formData, "site").trim() : "";
 
@@ -123,18 +122,18 @@ export async function register(
   redirect("/");
 }
 
+
+
+// AINDA A DECIDIR COMO SERA FEITO
+
 export type ForgotPasswordState = {
   email?: string;
   error?: string;
-  /** E-mail para o qual o link foi pedido, depois de um envio aceito. */
   sentTo?: string;
-  /** Quantas vezes o link foi reenviado, para avisar a cada reenvio. */
   resends?: number;
 };
 
-// Envio simulado: ainda não há backend. Com a API pronta, peça a ela o e-mail
-// de recuperação aqui. A resposta é a mesma exista a conta ou não, para não
-// revelar quem tem cadastro.
+// Com a API pronta, peça a ela o e-mail de recuperação aqui. A resposta é a mesma exista a conta ou não, para não revelar quem tem cadastro.
 export async function requestPasswordReset(
   state: ForgotPasswordState,
   formData: FormData,
@@ -155,8 +154,7 @@ export type ResetPasswordState = {
   done?: boolean;
 };
 
-// Troca simulada: ainda não há backend. Com a API pronta, envie a ela o token
-// do link junto com a nova senha; se o token tiver vencido, devolva um erro.
+// Com a API pronta, envie a ela o token do link junto com a nova senha; se o token tiver vencido, devolva um erro.
 export async function resetPassword(
   _state: ResetPasswordState,
   formData: FormData,

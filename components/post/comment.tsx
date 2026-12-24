@@ -9,7 +9,6 @@ type CommentProps = {
   body: string;
   likes: number;
   liked?: boolean;
-  /** Destaca o comentário de quem desenvolve o jogo. */
   fromDeveloper?: boolean;
 };
 

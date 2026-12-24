@@ -7,7 +7,6 @@ type RecoveryCardProps = {
   children: ReactNode;
 };
 
-/** Tela das etapas de recuperação de senha: fundo roxo, logo e um card no centro. */
 export function RecoveryCard({ title, subtitle, children }: RecoveryCardProps) {
   return (
     <div className="bg-auth relative flex flex-1 flex-col px-4 py-10 sm:px-6">
@@ -26,7 +25,6 @@ export function RecoveryCard({ title, subtitle, children }: RecoveryCardProps) {
   );
 }
 
-/** Linha de texto com link no rodapé do card, como "Lembrou a senha? Voltar para o login". */
 export function RecoveryFooter({ children }: { children: ReactNode }) {
   return <p className="mt-6 text-center text-text-secondary">{children}</p>;
 }
