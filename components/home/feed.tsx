@@ -3,6 +3,7 @@
 import { SearchX } from "lucide-react";
 import { useState } from "react";
 import { PostCard } from "@/components/post/post-card";
+import { BackToTopButton } from "@/components/ui/back-to-top-button";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/cards";
 import { FilterSelect } from "@/components/ui/filter-select";
@@ -114,6 +115,7 @@ export function Feed({ posts, followedDevelopers }: FeedProps) {
           />
         </div>
       )}
+      <BackToTopButton />
     </section>
   );
 }

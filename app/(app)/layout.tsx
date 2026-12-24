@@ -21,7 +21,10 @@ export default function AppLayout({ children }: { children: ReactNode }) {
             <TopBar user={CURRENT_USER} />
           </div>
         </div>
-        <main className="flex-1">{children}</main>
+        {/* tabIndex -1: recebe o foco do "Voltar ao topo". */}
+        <main tabIndex={-1} className="flex-1 outline-none">
+          {children}
+        </main>
         <div className="sticky bottom-0 z-20 lg:hidden">
           <BottomNavigation role={CURRENT_USER.role} />
         </div>
