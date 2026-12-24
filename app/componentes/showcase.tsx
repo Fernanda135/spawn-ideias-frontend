@@ -25,6 +25,7 @@ import { Tabs } from "@/components/ui/tabs";
 import { CategoryTag, Tag } from "@/components/ui/tag";
 import { TextAreaField, TextField } from "@/components/ui/text-field";
 import { UploadField } from "@/components/ui/upload-field";
+import { picsum } from "@/lib/mock-data";
 import { ROUTES } from "@/lib/routes";
 import type { Game, Person } from "@/lib/types";
 
@@ -32,7 +33,7 @@ const GAME: Game = {
   name: "Torre Sem Fim",
   genre: "Roguelike",
   developer: "Lumen Studio",
-  coverUrl: "/exemplos/jogo.webp",
+  coverUrl: picsum("torre-sem-fim", 480, 640),
 };
 const MARINA: Person = { name: "Marina Alves", initials: "MA", tone: "lavender" };
 const LUMEN: Person = { name: "Lumen Studio", initials: "LS", tone: "mint" };
@@ -47,7 +48,7 @@ const POST: Post = {
   liked: true,
   comments: 148,
 };
-const POST_WITH_IMAGE: Post = { ...POST, imageUrl: "/exemplos/publicacao.webp" };
+const POST_WITH_IMAGE: Post = { ...POST, imageUrl: picsum("coop-local", 1200, 600) };
 const IDEA: Post = {
   ...POST,
   category: "idea",

@@ -20,32 +20,37 @@ export const FOLLOWING = [
   { name: "Oficina 8", initials: "O8", href: "/desenvolvedores/oficina-8" },
 ];
 
-// Todos usam a mesma capa até existirem imagens próprias de cada jogo.
-const COVER = "/exemplos/jogo.webp";
+/** Imagem do Lorem Picsum: a mesma semente sempre devolve a mesma foto. */
+export function picsum(seed: string, width: number, height: number) {
+  return `https://picsum.photos/seed/${seed}/${width}/${height}`;
+}
+
+// Capas em retrato 3:4, como no GameCard.
+const cover = (seed: string) => picsum(seed, 480, 640);
 
 const TORRE: Game = {
   name: "Torre Sem Fim",
   genre: "Roguelike",
   developer: "Lumen Studio",
-  coverUrl: COVER,
+  coverUrl: cover("torre-sem-fim"),
 };
 const ECOS: Game = {
   name: "Ecos de Vidro",
   genre: "Aventura",
   developer: "Vela Jogos",
-  coverUrl: COVER,
+  coverUrl: cover("ecos-de-vidro"),
 };
 const BLOCO: Game = {
   name: "Bloco a Bloco",
   genre: "Sandbox",
   developer: "Oficina 8",
-  coverUrl: COVER,
+  coverUrl: cover("bloco-a-bloco"),
 };
 const SINAL: Game = {
   name: "Sinal Verde",
   genre: "Terror",
   developer: "Brasa Games",
-  coverUrl: COVER,
+  coverUrl: cover("sinal-verde"),
 };
 
 const BASE_POSTS: FeedPost[] = [
@@ -68,7 +73,7 @@ const BASE_POSTS: FeedPost[] = [
     category: "complaint",
     title: "O salvamento automático apaga o progresso ao fechar durante uma cena",
     body: "Aconteceu duas vezes no capítulo 3. Fechei o jogo durante a cena do farol e voltei para o início do capítulo.",
-    imageUrl: "/exemplos/publicacao.webp",
+    imageUrl: picsum("salvamento-cena", 1200, 600),
     game: ECOS,
     likes: 486,
     comments: 73,
