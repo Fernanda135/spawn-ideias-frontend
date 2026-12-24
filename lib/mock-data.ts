@@ -48,7 +48,7 @@ const SINAL: Game = {
   coverUrl: COVER,
 };
 
-export const FEED_POSTS: FeedPost[] = [
+const BASE_POSTS: FeedPost[] = [
   {
     id: "coop-local",
     author: { name: "Marina Alves", initials: "MA", tone: "lavender" },
@@ -107,6 +107,13 @@ export const FEED_POSTS: FeedPost[] = [
     comments: 15,
   },
 ];
+
+// Repete as publicações de base até 15, para o feed ter o que rolar.
+const FEED_SIZE = 15;
+export const FEED_POSTS: FeedPost[] = Array.from({ length: FEED_SIZE }, (_, i) => {
+  const post = BASE_POSTS[i % BASE_POSTS.length];
+  return { ...post, id: `${post.id}-${i + 1}` };
+});
 
 export const TOP_GAMES = [
   { ...TORRE, slug: "torre-sem-fim", posts: 312 },
