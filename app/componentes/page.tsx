@@ -11,8 +11,8 @@ import { Showcase } from "./showcase";
 export const metadata: Metadata = { title: "Componentes | Spawn Ideias" };
 
 const FOLLOWING = [
-  { name: "Lumen Studio", initials: "LS", href: "/desenvolvedores/lumen-studio" },
-  { name: "Vela Jogos", initials: "VJ", href: "/desenvolvedores/vela-jogos" },
+  { name: "Lumen Studio", initials: "LS", href: "/developers/lumen-studio" },
+  { name: "Vela Jogos", initials: "VJ", href: "/developers/vela-jogos" },
 ];
 
 export default function ComponentsPage() {

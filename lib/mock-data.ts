@@ -15,9 +15,9 @@ export const CURRENT_USER: CurrentUser = {
 };
 
 export const FOLLOWING = [
-  { name: "Lumen Studio", initials: "LS", href: "/desenvolvedores/lumen-studio" },
-  { name: "Vela Jogos", initials: "VJ", href: "/desenvolvedores/vela-jogos" },
-  { name: "Oficina 8", initials: "O8", href: "/desenvolvedores/oficina-8" },
+  { name: "Lumen Studio", initials: "LS", href: "/developers/lumen-studio" },
+  { name: "Vela Jogos", initials: "VJ", href: "/developers/vela-jogos" },
+  { name: "Oficina 8", initials: "O8", href: "/developers/oficina-8" },
 ];
 
 /** Imagem do Lorem Picsum: a mesma semente sempre devolve a mesma foto. */

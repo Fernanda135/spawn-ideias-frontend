@@ -1,10 +1,10 @@
 export const ROUTES = {
   home: "/",
-  games: "/jogos",
-  developers: "/desenvolvedores",
-  myPosts: "/minhas-publicacoes",
-  myGames: "/meus-jogos",
-  profile: "/perfil",
-  newPost: "/nova-publicacao",
-  search: "/buscar",
+  games: "/games",
+  developers: "/developers",
+  myPosts: "/my-posts",
+  myGames: "/my-games",
+  profile: "/profile",
+  newPost: "/new-post",
+  search: "/search",
 } as const;
