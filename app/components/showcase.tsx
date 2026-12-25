@@ -12,6 +12,7 @@ import { PostCard } from "@/components/post/post-card";
 import type { Post } from "@/components/post/post-card";
 import { Alert } from "@/components/ui/alert";
 import { Avatar } from "@/components/ui/avatar";
+import { BanterLoader } from "@/components/ui/banter-loader";
 import { Button } from "@/components/ui/button";
 import { EmptyState, LinkRow, StatCard } from "@/components/ui/cards";
 import { BottomSheet, Modal } from "@/components/ui/dialog";
@@ -156,6 +157,17 @@ export function Showcase() {
             value={genre}
             onChange={setGenre}
           />
+        </div>
+      </Section>
+
+      <Section title="Carregamento">
+        <div className="flex gap-6">
+          <div className="flex size-40 items-center justify-center rounded-2xl bg-background-canvas">
+            <BanterLoader />
+          </div>
+          <div className="flex size-40 items-center justify-center rounded-2xl bg-navigation-background">
+            <BanterLoader />
+          </div>
         </div>
       </Section>
 
