@@ -1,6 +1,6 @@
 "use client";
 
-import { MessageSquare, Pencil, Share2, Trash2 } from "lucide-react";
+import { MessageSquare, Pencil, Trash2 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import Image from "next/image";
 import { Avatar } from "@/components/ui/avatar";
@@ -28,14 +28,12 @@ type PostCardProps = {
   post: Post;
   onEdit?: () => void;
   onDelete?: () => void;
-  onShare?: () => void;
 };
 
 export function PostCard({
   post,
   onEdit,
   onDelete,
-  onShare,
 }: PostCardProps) {
   return (
     <article className="@container bg-surface-default">
@@ -89,9 +87,6 @@ export function PostCard({
             </span>
           </span>
           <div className="ml-auto flex gap-1 @xl:gap-5">
-            {onShare && (
-              <PostAction icon={Share2} label="Compartilhar" onClick={onShare} />
-            )}
             {onEdit && (
               <PostAction icon={Pencil} label="Editar" onClick={onEdit} />
             )}

@@ -12,6 +12,7 @@ import { PostCard } from "@/components/post/post-card";
 import type { Post } from "@/components/post/post-card";
 import { Alert } from "@/components/ui/alert";
 import { Avatar } from "@/components/ui/avatar";
+import { BanterLoader } from "@/components/ui/banter-loader";
 import { Button } from "@/components/ui/button";
 import { EmptyState, LinkRow, StatCard } from "@/components/ui/cards";
 import { BottomSheet, Modal } from "@/components/ui/dialog";
@@ -25,6 +26,7 @@ import { Tabs } from "@/components/ui/tabs";
 import { CategoryTag, Tag } from "@/components/ui/tag";
 import { TextAreaField, TextField } from "@/components/ui/text-field";
 import { UploadField } from "@/components/ui/upload-field";
+import { picsum } from "@/lib/mock-data";
 import { ROUTES } from "@/lib/routes";
 import type { Game, Person } from "@/lib/types";
 
@@ -32,7 +34,7 @@ const GAME: Game = {
   name: "Torre Sem Fim",
   genre: "Roguelike",
   developer: "Lumen Studio",
-  coverUrl: "/exemplos/jogo.webp",
+  coverUrl: picsum("torre-sem-fim", 480, 640),
 };
 const MARINA: Person = { name: "Marina Alves", initials: "MA", tone: "lavender" };
 const LUMEN: Person = { name: "Lumen Studio", initials: "LS", tone: "mint" };
@@ -47,7 +49,7 @@ const POST: Post = {
   liked: true,
   comments: 148,
 };
-const POST_WITH_IMAGE: Post = { ...POST, imageUrl: "/exemplos/publicacao.webp" };
+const POST_WITH_IMAGE: Post = { ...POST, imageUrl: picsum("coop-local", 1200, 600) };
 const IDEA: Post = {
   ...POST,
   category: "idea",
@@ -158,6 +160,17 @@ export function Showcase() {
         </div>
       </Section>
 
+      <Section title="Carregamento">
+        <div className="flex gap-6">
+          <div className="flex size-40 items-center justify-center rounded-2xl bg-background-canvas">
+            <BanterLoader />
+          </div>
+          <div className="flex size-40 items-center justify-center rounded-2xl bg-navigation-background">
+            <BanterLoader />
+          </div>
+        </div>
+      </Section>
+
       <Section title="Avisos, modal e folha">
         <div className="grid gap-4 md:grid-cols-2">
           <Alert tone="danger">Mensagem</Alert>
@@ -210,7 +223,7 @@ export function Showcase() {
             onDelete={askDelete}
           />
           <PostCard post={POST} />
-          <PostCard post={IDEA} onShare={() => {}} />
+          <PostCard post={IDEA} />
         </div>
         <Comment
           author={{ name: "Rafael Beta", initials: "RB", tone: "coral" }}
