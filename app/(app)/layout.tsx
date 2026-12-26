@@ -3,6 +3,7 @@ import { NavigationHistory } from "@/components/layout/back-link";
 import { BottomNavigation } from "@/components/layout/bottom-navigation";
 import { Sidebar } from "@/components/layout/sidebar";
 import { MobileTopBar, TopBar } from "@/components/layout/top-bar";
+import { Toaster } from "@/components/ui/toaster";
 import { CURRENT_USER, FOLLOWING } from "@/lib/mock-data";
 
 // Moldura das telas logadas: barra lateral e superior no desktop,
@@ -32,6 +33,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
         <div className="sticky bottom-0 z-20 group-has-data-own-mobile-bottom-bar/app:hidden lg:hidden">
           <BottomNavigation role={CURRENT_USER.role} />
         </div>
+        <Toaster />
       </div>
     </div>
   );

@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { flashToast } from "@/lib/flash-toast";
 import { ROUTES } from "@/lib/routes";
 import { validateEmail, validatePhoto } from "@/lib/validation";
 
@@ -24,5 +25,6 @@ export async function updateProfile(
     photo: validatePhoto(formData.get("photo")),
   };
   if (Object.values(errors).some(Boolean)) return { errors };
+  await flashToast("profileUpdated");
   redirect(ROUTES.profile);
 }

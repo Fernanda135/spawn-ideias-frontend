@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { flashToast } from "@/lib/flash-toast";
 import { TITLE_MAX_LENGTH } from "@/lib/posts";
 import { ROUTES } from "@/lib/routes";
 import { GENRES } from "@/lib/types";
@@ -67,6 +68,7 @@ export async function createPost(
 ): Promise<PostFormState> {
   const errors = validatePost(formData);
   if (hasErrors(errors)) return { errors };
+  await flashToast("postCreated");
   redirect(ROUTES.home);
 }
 
@@ -77,5 +79,6 @@ export async function updatePost(
   const errors = validatePost(formData);
   if (hasErrors(errors)) return { errors };
   // Com a API: atualize a publicação formData.get("postId").
+  await flashToast("postUpdated");
   redirect(ROUTES.myPosts);
 }
