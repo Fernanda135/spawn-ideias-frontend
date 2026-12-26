@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { startTransition, useActionState, useRef, useState } from "react";
+import { toast } from "sonner";
 import type { FormEvent } from "react";
 import { updateProfile } from "@/app/(app)/profile/actions";
 import type { ProfileFormState } from "@/app/(app)/profile/actions";
@@ -108,6 +109,7 @@ export function EditProfileForm({ user }: EditProfileFormProps) {
           onChanged={() => {
             setPasswordChanged("agora");
             setChangingPassword(false);
+            toast.success("Senha alterada");
           }}
         />
       )}

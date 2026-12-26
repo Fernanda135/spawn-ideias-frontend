@@ -18,4 +18,8 @@ export const gameHref = (id: string) => `/games/${id}`;
 export const newPostAboutGameHref = (gameId: string) =>
   `/new-post?game=${encodeURIComponent(gameId)}`;
 export const postHref = (id: string) => `/posts/${id}`;
+/** Âncora da seção de comentários na página da publicação. */
+export const COMMENTS_ANCHOR = "comentarios";
+export const postCommentsHref = (id: string) =>
+  `${postHref(id)}#${COMMENTS_ANCHOR}`;
 export const editPostHref = (id: string) => `/my-posts/${id}/edit`;

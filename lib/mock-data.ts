@@ -200,6 +200,28 @@ const BASE_POSTS: Omit<FeedPost, "baseId">[] = [
 // Publicações que aparecem só na página do jogo (o feed usa as de base).
 const GAME_ONLY_BASE: Omit<FeedPost, "baseId">[] = [
   {
+    id: "legendas-tela-cheia",
+    author: { name: "Rafa Lima", initials: "RL", tone: "sky" },
+    timeLabel: "há 2 dias",
+    category: "complaint",
+    title: "Legendas somem quando o jogo está em tela cheia",
+    body: "No modo janela as legendas aparecem normalmente. Em tela cheia, somem a partir do segundo capítulo.",
+    game: ECOS,
+    likes: 76,
+    comments: 11,
+  },
+  {
+    id: "bestiario-fraquezas",
+    author: { name: "Tati Souza", initials: "TS", tone: "sky" },
+    timeLabel: "há 3 dias",
+    category: "update",
+    title: "Bestiário com as fraquezas dos inimigos já encontrados",
+    body: "Depois de enfrentar um inimigo, ele poderia entrar num bestiário com as fraquezas que a gente já descobriu.",
+    game: TORRE,
+    likes: 245,
+    comments: 33,
+  },
+  {
     id: "chefe-andar-12",
     author: { name: "João Pedro", initials: "JP", tone: "mint" },
     timeLabel: "há 3 h",
@@ -465,9 +487,86 @@ const POST_DETAILS: Record<string, PostDetails> = {
       },
     ],
   },
+  "chefe-andar-12": {
+    comments: [
+      {
+        id: "c1",
+        author: CURRENT_USER,
+        minutesAgo: 150,
+        body: "Aconteceu comigo também, sempre na transição da fase 2 para a 3.",
+        likes: 18,
+      },
+      {
+        id: "c2",
+        author: DEVELOPERS["Lumen Studio"],
+        minutesAgo: 90,
+        body: "Obrigado pelos detalhes! Já conseguimos repetir o problema e a correção entra na próxima atualização.",
+        likes: 96,
+      },
+    ],
+  },
+  "legendas-tela-cheia": {
+    comments: [
+      {
+        id: "c1",
+        author: CURRENT_USER,
+        minutesAgo: 1440,
+        body: "Aqui no notebook acontece o mesmo. No modo janela as legendas voltam.",
+        likes: 9,
+      },
+    ],
+  },
+  "bestiario-fraquezas": {
+    comments: [
+      {
+        id: "c1",
+        author: CURRENT_USER,
+        minutesAgo: 2880,
+        body: "Seria ótimo se mostrasse também em qual andar cada inimigo aparece.",
+        likes: 27,
+      },
+      {
+        id: "c2",
+        author: { name: "Rafael Beta", initials: "RB", tone: "coral" },
+        minutesAgo: 2000,
+        body: "E se desse para marcar os inimigos favoritos para treinar contra eles.",
+        likes: 12,
+      },
+    ],
+  },
 };
 
 /** Publicações de quem está logado, mais recentes primeiro. */
+export type MyComment = {
+  id: string;
+  body: string;
+  postId: string;
+  postTitle: string;
+  gameName?: string;
+  minutesAgo: number;
+};
+
+/** Comentários do usuário, tirados das próprias publicações (assim a página
+ * Meus comentários e a da publicação sempre batem), dos mais recentes para
+ * os mais antigos. */
+export const MY_COMMENTS: MyComment[] = [
+  ...FEED_POSTS.slice(0, BASE_POSTS.length),
+  ...GAME_ONLY_POSTS,
+]
+  .flatMap((post) =>
+    (POST_DETAILS[post.baseId]?.comments ?? [])
+      .filter((comment) => comment.author.name === CURRENT_USER.name)
+      .map((comment) => ({
+        id: `${post.id}-${comment.id}`,
+        body: comment.body,
+        postId: post.id,
+        postTitle: post.title,
+        gameName: post.game?.name,
+        minutesAgo: comment.minutesAgo,
+      })),
+  )
+  .sort((a, b) => a.minutesAgo - b.minutesAgo);
+
 export const MY_POSTS: FeedPost[] = [
   FEED_POSTS[0],
   {

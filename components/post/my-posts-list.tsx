@@ -4,6 +4,7 @@ import { FilePen, Plus } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { toast } from "sonner";
 import { buttonClasses, Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/cards";
 import { Modal } from "@/components/ui/dialog";
@@ -47,7 +48,6 @@ export function MyPostsList({ initialPosts }: { initialPosts: FeedPost[] }) {
   const [filter, setFilter] = useState<Filter>("all");
   const [sort, setSort] = useState<Sort>("recent");
   const [toDelete, setToDelete] = useState<FeedPost | null>(null);
-  const [notice, setNotice] = useState("");
   const headingRef = useRef<HTMLHeadingElement>(null);
   const focusHeadingAfterClose = useRef(false);
 
@@ -70,7 +70,7 @@ export function MyPostsList({ initialPosts }: { initialPosts: FeedPost[] }) {
   function confirmDelete() {
     if (!toDelete) return;
     setPosts(posts.filter((post) => post.id !== toDelete.id));
-    setNotice(`"${toDelete.title}" foi excluída.`);
+    toast.success("Publicação excluída");
     focusHeadingAfterClose.current = true;
     setToDelete(null);
   }
@@ -89,9 +89,6 @@ export function MyPostsList({ initialPosts }: { initialPosts: FeedPost[] }) {
           </p>
         )}
       </div>
-      <p role="status" className="sr-only">
-        {notice}
-      </p>
 
       {posts.length === 0 ? (
         <div className="max-lg:p-4">

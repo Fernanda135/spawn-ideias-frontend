@@ -1,9 +1,9 @@
 "use client";
 
-import { MessageSquarePlus } from "lucide-react";
+import { MessageSquarePlus, Search, SearchX } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { buttonClasses } from "@/components/ui/button";
+import { Button, buttonClasses } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/cards";
 import { FilterSelect } from "@/components/ui/filter-select";
 import { Tabs } from "@/components/ui/tabs";
@@ -20,6 +20,10 @@ const TABS: { value: PostsTab; label: string; shortLabel?: string }[] = [
   { value: "complaint", label: "Reclamações" },
 ];
 
+/** Para comparar sem diferença de maiúsculas e acentos. */
+const normalize = (text: string) =>
+  text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+
 const ORDER_OPTIONS = [
   { value: "recent", label: "Recentes" },
   { value: "liked", label: "Mais curtidas" },
@@ -35,6 +39,8 @@ type PostsSectionProps = {
   /** false na página do jogo, onde o jogo já está no topo. */
   showGame?: boolean;
   defaultOrder?: PostsOrder;
+  /** Com ele, a seção tem um campo de busca (título e texto). */
+  searchPlaceholder?: string;
 };
 
 /** Publicações sobre um jogo ou sobre os jogos de um desenvolvedor. */
@@ -44,11 +50,16 @@ export function PostsSection({
   heading,
   showGame = true,
   defaultOrder = "recent",
+  searchPlaceholder,
 }: PostsSectionProps) {
   const [tab, setTab] = useState<PostsTab>("all");
   const [order, setOrder] = useState<PostsOrder>(defaultOrder);
+  const [query, setQuery] = useState("");
+  const search = normalize(query.trim());
 
-  const visible = posts.filter((post) => tab === "all" || post.category === tab);
+  const visible = posts
+    .filter((post) => tab === "all" || post.category === tab)
+    .filter((post) => !search || normalize(`${post.title} ${post.body}`).includes(search));
   if (order === "liked") visible.sort((a, b) => b.likes - a.likes);
 
   return (
@@ -57,13 +68,37 @@ export function PostsSection({
       aria-labelledby={heading ? "posts-heading" : undefined}
       className="flex flex-col lg:gap-4"
     >
-      <div className="flex flex-col gap-3 border-b border-border-default bg-surface-default px-4 pt-2 pb-3 sm:flex-row sm:items-center sm:justify-between lg:border-0 lg:bg-transparent lg:p-0">
+      {/* Celular: a busca em cima e, embaixo, abas e ordenação. Desktop: tudo
+          numa linha, com a busca e a ordenação à direita. */}
+      <div className="flex flex-wrap items-center gap-3 border-b border-border-default bg-surface-default px-4 pt-3 pb-3 lg:border-0 lg:bg-transparent lg:p-0">
         {heading ? (
-          <h2 id="posts-heading" className="type-medium">
+          <h2 id="posts-heading" className="type-medium mr-auto">
             {heading}
           </h2>
         ) : (
-          <Tabs label="Filtrar publicações" items={TABS} value={tab} onChange={setTab} />
+          <Tabs
+            label="Filtrar publicações"
+            items={TABS}
+            value={tab}
+            onChange={setTab}
+            className="mr-auto max-lg:gap-5"
+          />
+        )}
+        {searchPlaceholder && (
+          <label className="relative order-first w-full lg:order-none lg:w-64">
+            <span className="sr-only">{searchPlaceholder}</span>
+            <Search
+              aria-hidden
+              className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-text-tertiary"
+            />
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder={searchPlaceholder}
+              className="type-meta h-9 w-full rounded-[10px] border border-border-strong bg-surface-default pr-3 pl-9 placeholder:text-text-tertiary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary max-sm:text-base lg:h-8.5"
+            />
+          </label>
         )}
         <FilterSelect
           label="Ordenar publicações"
@@ -85,20 +120,33 @@ export function PostsSection({
         </ul>
       ) : (
         <div className="max-lg:p-4">
-          <EmptyState
-            icon={MessageSquarePlus}
-            title="Nenhuma publicação por aqui"
-            description={
-              tab === "all"
-                ? "Ninguém publicou sobre isso ainda. Que tal ser o primeiro?"
-                : "Ainda não há publicações deste tipo sobre o jogo."
-            }
-            action={
-              <Link href={newPostHref} className={buttonClasses({ variant: "soft" })}>
-                Nova publicação
-              </Link>
-            }
-          />
+          {search ? (
+            <EmptyState
+              icon={SearchX}
+              title="Nenhuma publicação encontrada"
+              description={`Nada com “${query.trim()}”${tab === "all" ? "" : " nesta aba"}.`}
+              action={
+                <Button variant="soft" onClick={() => setQuery("")}>
+                  Limpar busca
+                </Button>
+              }
+            />
+          ) : (
+            <EmptyState
+              icon={MessageSquarePlus}
+              title="Nenhuma publicação por aqui"
+              description={
+                tab === "all"
+                  ? "Ninguém publicou sobre isso ainda. Que tal ser o primeiro?"
+                  : "Ainda não há publicações deste tipo sobre o jogo."
+              }
+              action={
+                <Link href={newPostHref} className={buttonClasses({ variant: "soft" })}>
+                  Nova publicação
+                </Link>
+              }
+            />
+          )}
         </div>
       )}
     </section>

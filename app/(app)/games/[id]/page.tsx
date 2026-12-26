@@ -5,7 +5,6 @@ import { notFound } from "next/navigation";
 import { GameCover } from "@/components/game/game-cover";
 import { FollowButton } from "@/components/home/follow-button";
 import { PageBackLink } from "@/components/layout/back-link";
-import { OwnMobileBars } from "@/components/layout/own-mobile-bars";
 import { MobilePageBar } from "@/components/layout/top-bar";
 import { PostsSection } from "@/components/post/posts-section";
 import { Avatar } from "@/components/ui/avatar";
@@ -57,8 +56,7 @@ export default async function GamePage({ params }: PageProps<"/games/[id]">) {
   ];
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 lg:gap-5 lg:p-6">
-      <OwnMobileBars top />
+    <div data-own-mobile-top-bar className="mx-auto flex w-full max-w-6xl flex-col gap-2 lg:gap-5 lg:p-6">
       <div className="sticky top-0 z-20 lg:hidden">
         <MobilePageBar title={game.name} titleAs="p" backHref={ROUTES.games} />
       </div>
@@ -142,7 +140,12 @@ export default async function GamePage({ params }: PageProps<"/games/[id]">) {
         </ul>
       </div>
 
-      <PostsSection posts={posts} newPostHref={newPostHref} showGame={false} />
+      <PostsSection
+        posts={posts}
+        newPostHref={newPostHref}
+        showGame={false}
+        searchPlaceholder="Buscar publicações deste jogo"
+      />
     </div>
   );
 }
