@@ -6,6 +6,7 @@ import { buttonClasses } from "@/components/ui/button";
 import { Logo } from "@/components/ui/logo";
 import { ROUTES } from "@/lib/routes";
 import type { Person } from "@/lib/types";
+import { BackLink } from "./back-link";
 import { ThemeToggle } from "./theme-toggle";
 
 const BAR_CLASSES =
@@ -79,6 +80,7 @@ type MobilePageBarProps = {
   title: string;
   /** Use "p" quando a página já tem o próprio h1. */
   titleAs?: "h1" | "p";
+  /** Para onde voltar quando não há página anterior no app. */
   backHref: string;
   action?: ReactNode;
 };
@@ -91,9 +93,13 @@ export function MobilePageBar({
 }: MobilePageBarProps) {
   return (
     <header className={`${BAR_CLASSES} h-14 gap-1 px-2`}>
-      <Link href={backHref} aria-label="Voltar" className={PLAIN_ICON_CLASSES}>
+      <BackLink
+        fallbackHref={backHref}
+        aria-label="Voltar"
+        className={PLAIN_ICON_CLASSES}
+      >
         <ArrowLeft aria-hidden />
-      </Link>
+      </BackLink>
       <Title className="type-title mr-auto truncate font-sans">{title}</Title>
       {action}
     </header>

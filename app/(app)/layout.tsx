@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { NavigationHistory } from "@/components/layout/back-link";
 import { BottomNavigation } from "@/components/layout/bottom-navigation";
 import { Sidebar } from "@/components/layout/sidebar";
 import { MobileTopBar, TopBar } from "@/components/layout/top-bar";
@@ -11,6 +12,7 @@ import { CURRENT_USER, FOLLOWING } from "@/lib/mock-data";
 export default function AppLayout({ children }: { children: ReactNode }) {
   return (
     <div className="group/app flex min-h-dvh">
+      <NavigationHistory />
       <div className="sticky top-0 h-dvh max-lg:hidden">
         <Sidebar role={CURRENT_USER.role} following={FOLLOWING} />
       </div>
