@@ -1,18 +1,26 @@
 "use client";
 
+import { Check } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 
-export function FollowButton({ name }: { name: string }) {
-  const [following, setFollowing] = useState(false);
+type FollowButtonProps = {
+  name: string;
+  /** Se o usuário já segue (sem API, muda só na tela). */
+  initialFollowing?: boolean;
+};
+
+export function FollowButton({ name, initialFollowing = false }: FollowButtonProps) {
+  const [following, setFollowing] = useState(initialFollowing);
   return (
     <Button
       size="sm"
       variant={following ? "outline" : "soft"}
       aria-pressed={following}
       onClick={() => setFollowing(!following)}
-      className="shrink-0"
+      className="shrink-0 gap-1.5!"
     >
+      {following && <Check aria-hidden />}
       {following ? "Seguindo" : "Seguir"}
       <span className="sr-only"> {name}</span>
     </Button>
