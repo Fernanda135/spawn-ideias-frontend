@@ -8,6 +8,8 @@ export type FeedPost = Post & {
   id: string;
   /** Publicação de base que esta repete (o feed repete 5 até 15). */
   baseId: string;
+  /** Em Meus jogos: o desenvolvedor do jogo ainda não comentou. */
+  awaitingReply?: boolean;
 };
 
 export type PostComment = {
@@ -347,18 +349,21 @@ export type GameWithPosts = Game & {
   updates: number;
   /** Curtidas somadas das publicações sobre o jogo. */
   likes: number;
+  /** Publicações ainda sem comentário do desenvolvedor (só nos jogos com
+   * desenvolvedor na plataforma). */
+  awaitingReply?: number;
 };
 
 /** Jogos da página Jogos, dos mais comentados para os menos. */
 export const GAMES: GameWithPosts[] = [
-  { ...TORRE, posts: 312, addedDaysAgo: 420, updates: 204, likes: 2890 },
+  { ...TORRE, posts: 312, addedDaysAgo: 420, updates: 204, likes: 2890, awaitingReply: 12 },
   { ...ECOS, posts: 208, addedDaysAgo: 300, updates: 120, likes: 1740 },
   { ...BLOCO, posts: 177, addedDaysAgo: 150, updates: 131, likes: 1205 },
   { ...SINAL, posts: 96, addedDaysAgo: 40, updates: 38, likes: 610 },
   { ...NEON, posts: 61, addedDaysAgo: 12, updates: 35, likes: 402 },
   { ...ARENA, posts: 43, addedDaysAgo: 90, updates: 29, likes: 288 },
   { ...MARE, posts: 27, addedDaysAgo: 3, updates: 15, likes: 140 },
-  { ...FORJA, posts: 24, addedDaysAgo: 7, updates: 18, likes: 171 },
+  { ...FORJA, posts: 24, addedDaysAgo: 7, updates: 18, likes: 171, awaitingReply: 2 },
 ];
 
 export const TOP_GAMES = GAMES.slice(0, 4);
@@ -701,6 +706,20 @@ export function getMyStudio() {
   if (CURRENT_USER.role !== "developer") return undefined;
   const developer = getDeveloper(CURRENT_USER.name);
   return developer && getDeveloperPage(developer.id);
+}
+
+/** Jogo do estúdio logado, para gerenciar: o jogo e as publicações sobre
+ * ele, marcando as que ainda não têm comentário do estúdio. */
+export function getMyGame(id: string) {
+  const game = getMyStudio()?.games.find((item) => item.id === id);
+  if (!game) return undefined;
+  const posts = postsAboutGames((item) => item.id === id).map((post) => ({
+    ...post,
+    awaitingReply: !POST_DETAILS[post.baseId]?.comments.some(
+      (comment) => comment.author.name === game.developer,
+    ),
+  }));
+  return { game, posts };
 }
 
 export function getPost(id: string) {
