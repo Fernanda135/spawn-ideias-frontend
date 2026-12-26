@@ -38,19 +38,7 @@ export default function ProfilePage() {
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 lg:gap-5 lg:p-6">
       <OwnMobileBars top />
       <div className="sticky top-0 z-20 lg:hidden">
-        <MobilePageBar
-          title="Meu perfil"
-          titleAs="p"
-          action={
-            <Link
-              href={ROUTES.editProfile}
-              aria-label="Editar perfil"
-              className="flex size-10 items-center justify-center rounded-[10px] text-text-secondary hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-brand-primary [&_svg]:size-5"
-            >
-              <Pencil aria-hidden />
-            </Link>
-          }
-        />
+        <MobilePageBar title="Meu perfil" titleAs="p" />
       </div>
 
       <div className="flex flex-col gap-3 max-lg:px-4 lg:gap-5">
