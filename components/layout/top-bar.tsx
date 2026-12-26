@@ -81,7 +81,7 @@ type MobilePageBarProps = {
   /** Use "p" quando a página já tem o próprio h1. */
   titleAs?: "h1" | "p";
   /** Para onde voltar quando não há página anterior no app. Sem ele, a
-   * barra não tem botão de voltar (como no Perfil, que é uma seção). */
+   * barra não tem botão de voltar. */
   backHref?: string;
   /** "close" (✕) para telas de edição, que se fecham em vez de voltar. */
   backIcon?: "arrow" | "close";
