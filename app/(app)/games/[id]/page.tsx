@@ -140,7 +140,12 @@ export default async function GamePage({ params }: PageProps<"/games/[id]">) {
         </ul>
       </div>
 
-      <PostsSection posts={posts} newPostHref={newPostHref} showGame={false} />
+      <PostsSection
+        posts={posts}
+        newPostHref={newPostHref}
+        showGame={false}
+        searchPlaceholder="Buscar publicações deste jogo"
+      />
     </div>
   );
 }

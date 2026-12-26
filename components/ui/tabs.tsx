@@ -4,6 +4,7 @@ type TabsProps<T extends string> = {
   items: { value: T; label: string; shortLabel?: string }[];
   value: T;
   onChange: (value: T) => void;
+  className?: string;
 };
 
 export function Tabs<T extends string>({
@@ -11,9 +12,10 @@ export function Tabs<T extends string>({
   items,
   value,
   onChange,
+  className = "",
 }: TabsProps<T>) {
   return (
-    <div role="group" aria-label={label} className="flex gap-7">
+    <div role="group" aria-label={label} className={`flex gap-7 ${className}`}>
       {items.map((item) => {
         const active = item.value === value;
         return (
