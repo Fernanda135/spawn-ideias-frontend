@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { GameCover } from "@/components/game/game-cover";
 import { Avatar } from "@/components/ui/avatar";
 import { formatCount } from "@/lib/format";
 import { SUGGESTED_DEVELOPERS, TOP_GAMES } from "@/lib/mock-data";
@@ -23,17 +23,15 @@ export function HomeAside() {
         </div>
         <ul className="-mx-1.5 flex flex-col gap-1">
           {TOP_GAMES.map((game) => (
-            <li key={game.slug}>
+            <li key={game.id}>
               <Link
-                href={`${ROUTES.games}/${game.slug}`}
+                href={`${ROUTES.games}/${game.id}`}
                 className="group flex items-center gap-3 rounded-lg p-1.5 hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-brand-primary"
               >
-                <Image
+                <GameCover
                   src={game.coverUrl}
-                  alt=""
-                  width={32}
-                  height={40}
-                  className="h-10 w-8 shrink-0 rounded-md object-cover"
+                  sizes="32px"
+                  className="h-10 w-8 rounded-md"
                 />
                 <span className="min-w-0">
                   <span className="type-label block truncate group-hover:underline">

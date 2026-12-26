@@ -2,18 +2,29 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Suspense } from "react";
 import type { ReactNode } from "react";
 import { SIDEBAR_ITEM_CLASSES } from "./sidebar-item-classes";
 
-export type NavLinkProps = { href: string; label: string; icon: ReactNode };
+export type NavLinkProps = {
+  href: string;
+  label: string;
+  icon: ReactNode;
+  /** Outras seções que contam como esta, como Minhas publicações no Perfil. */
+  alsoActiveOn?: string[];
+};
 
-function useIsActive(href: string) {
+type LinkViewProps = NavLinkProps & { active: boolean };
+
+function useIsActive(href: string, alsoActiveOn: string[] = []) {
   const pathname = usePathname();
-  return pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
+  return [href, ...alsoActiveOn].some(
+    (path) =>
+      pathname === path || (path !== "/" && pathname.startsWith(`${path}/`)),
+  );
 }
 
-export function SidebarLink({ href, label, icon }: NavLinkProps) {
-  const active = useIsActive(href);
+function SidebarLinkView({ href, label, icon, active }: LinkViewProps) {
   return (
     <Link
       href={href}
@@ -26,8 +37,7 @@ export function SidebarLink({ href, label, icon }: NavLinkProps) {
   );
 }
 
-export function BottomNavLink({ href, label, icon }: NavLinkProps) {
-  const active = useIsActive(href);
+function BottomNavLinkView({ href, label, icon, active }: LinkViewProps) {
   return (
     <Link
       href={href}
@@ -41,5 +51,42 @@ export function BottomNavLink({ href, label, icon }: NavLinkProps) {
       </span>
       {label}
     </Link>
+  );
+}
+
+function ActiveSidebarLink(props: NavLinkProps) {
+  return (
+    <SidebarLinkView
+      {...props}
+      active={useIsActive(props.href, props.alsoActiveOn)}
+    />
+  );
+}
+
+function ActiveBottomNavLink(props: NavLinkProps) {
+  return (
+    <BottomNavLinkView
+      {...props}
+      active={useIsActive(props.href, props.alsoActiveOn)}
+    />
+  );
+}
+
+// Em rotas com parâmetro dinâmico (como /posts/[id]) o caminho só é conhecido
+// na hora do acesso, e usePathname espera por ele. O Suspense mostra o link
+// sem destaque enquanto isso, para o resto da página não ficar esperando.
+export function SidebarLink(props: NavLinkProps) {
+  return (
+    <Suspense fallback={<SidebarLinkView {...props} active={false} />}>
+      <ActiveSidebarLink {...props} />
+    </Suspense>
+  );
+}
+
+export function BottomNavLink(props: NavLinkProps) {
+  return (
+    <Suspense fallback={<BottomNavLinkView {...props} active={false} />}>
+      <ActiveBottomNavLink {...props} />
+    </Suspense>
   );
 }
