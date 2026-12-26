@@ -3,11 +3,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GameCover } from "@/components/game/game-cover";
-import { GamePosts } from "@/components/game/game-posts";
 import { FollowButton } from "@/components/home/follow-button";
 import { PageBackLink } from "@/components/layout/back-link";
 import { OwnMobileBars } from "@/components/layout/own-mobile-bars";
 import { MobilePageBar } from "@/components/layout/top-bar";
+import { PostsSection } from "@/components/post/posts-section";
 import { Avatar } from "@/components/ui/avatar";
 import { buttonClasses } from "@/components/ui/button";
 import { Tag } from "@/components/ui/tag";
@@ -142,7 +142,7 @@ export default async function GamePage({ params }: PageProps<"/games/[id]">) {
         </ul>
       </div>
 
-      <GamePosts posts={posts} newPostHref={newPostHref} />
+      <PostsSection posts={posts} newPostHref={newPostHref} showGame={false} />
     </div>
   );
 }

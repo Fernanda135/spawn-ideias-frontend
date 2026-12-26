@@ -12,6 +12,7 @@ export const ROUTES = {
   myComments: "/profile/comments",
 } as const;
 
+export const developerHref = (id: string) => `/developers/${id}`;
 export const gameHref = (id: string) => `/games/${id}`;
 /** Nova publicação com o jogo já escolhido. */
 export const newPostAboutGameHref = (gameId: string) =>

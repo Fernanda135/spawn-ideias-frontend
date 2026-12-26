@@ -1,6 +1,7 @@
 // Dados de exemplo enquanto não há API. Com o backend pronto, troque cada
 // constante pela chamada correspondente.
 import type { Post } from "@/components/post/post-card";
+import { developerHref } from "./routes";
 import type { Game, Person, UserRole } from "./types";
 
 export type FeedPost = Post & {
@@ -99,6 +100,7 @@ const FORJA: Game = {
   genre: "Simulação",
   developer: "Lumen Studio",
   coverUrl: cover("pequena-forja"),
+  description: "Simulador aconchegante de ferraria em uma vila pequena.",
 };
 
 const NEON: Game = {
@@ -332,7 +334,7 @@ const developer = (
   data: Omit<Developer, "href" | "games">,
 ): Developer => ({
   ...data,
-  href: `/developers/${data.id}`,
+  href: developerHref(data.id),
   games: GAMES.filter((game) => game.developer === data.name).length,
 });
 
@@ -499,20 +501,35 @@ export function getDeveloper(name: string) {
   return PLATFORM_DEVELOPERS.find((item) => item.name === name);
 }
 
-/** Página do jogo: o jogo, o desenvolvedor e as publicações sobre ele, das
- * mais recentes para as mais antigas. */
+/** Publicações sobre os jogos que passam no filtro, das mais recentes para as
+ * mais antigas: uma de cada publicação de base do feed, mais as que só
+ * aparecem nas páginas de jogo e de desenvolvedor. */
+function postsAboutGames(matches: (game: Game) => boolean) {
+  const feedPosts = FEED_POSTS.slice(0, BASE_POSTS.length);
+  return [...feedPosts, ...GAME_ONLY_POSTS]
+    .filter((post) => post.game && matches(post.game))
+    .sort((a, b) => RECENCY.indexOf(a.timeLabel) - RECENCY.indexOf(b.timeLabel));
+}
+
+/** Página do jogo: o jogo, o desenvolvedor e as publicações sobre ele. */
 export function getGame(id: string) {
   const game = GAMES.find((item) => item.id === id);
   if (!game) return undefined;
-  // Uma de cada publicação de base do feed, mais as que só aparecem aqui.
-  const feedPosts = FEED_POSTS.slice(0, BASE_POSTS.length);
-  const posts = [...feedPosts, ...GAME_ONLY_POSTS]
-    .filter((post) => post.game?.id === id)
-    .sort((a, b) => RECENCY.indexOf(a.timeLabel) - RECENCY.indexOf(b.timeLabel));
   return {
     game,
     developer: game.developer ? getDeveloper(game.developer) : undefined,
-    posts,
+    posts: postsAboutGames((item) => item.id === id),
+  };
+}
+
+/** Página do desenvolvedor: ele, os jogos dele e as publicações sobre eles. */
+export function getDeveloperPage(id: string) {
+  const developer = PLATFORM_DEVELOPERS.find((item) => item.id === id);
+  if (!developer) return undefined;
+  return {
+    developer,
+    games: GAMES.filter((game) => game.developer === developer.name),
+    posts: postsAboutGames((game) => game.developer === developer.name),
   };
 }
 

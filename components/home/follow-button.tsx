@@ -8,9 +8,14 @@ type FollowButtonProps = {
   name: string;
   /** Se o usuário já segue (sem API, muda só na tela). */
   initialFollowing?: boolean;
+  className?: string;
 };
 
-export function FollowButton({ name, initialFollowing = false }: FollowButtonProps) {
+export function FollowButton({
+  name,
+  initialFollowing = false,
+  className = "",
+}: FollowButtonProps) {
   const [following, setFollowing] = useState(initialFollowing);
   return (
     <Button
@@ -18,7 +23,7 @@ export function FollowButton({ name, initialFollowing = false }: FollowButtonPro
       variant={following ? "outline" : "soft"}
       aria-pressed={following}
       onClick={() => setFollowing(!following)}
-      className="shrink-0 gap-1.5!"
+      className={`shrink-0 gap-1.5! ${className}`}
     >
       {following && <Check aria-hidden />}
       {following ? "Seguindo" : "Seguir"}
