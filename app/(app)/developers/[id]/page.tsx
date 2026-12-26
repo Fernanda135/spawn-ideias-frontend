@@ -5,7 +5,6 @@ import { GameCard } from "@/components/game/game-card";
 import { GameRow } from "@/components/game/game-row";
 import { FollowButton } from "@/components/home/follow-button";
 import { PageBackLink } from "@/components/layout/back-link";
-import { OwnMobileBars } from "@/components/layout/own-mobile-bars";
 import { MobilePageBar } from "@/components/layout/top-bar";
 import { PostsSection } from "@/components/post/posts-section";
 import { Avatar } from "@/components/ui/avatar";
@@ -44,8 +43,7 @@ export default async function DeveloperPage({
   );
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 lg:gap-6 lg:p-6">
-      <OwnMobileBars top />
+    <div data-own-mobile-top-bar className="mx-auto flex w-full max-w-6xl flex-col gap-2 lg:gap-6 lg:p-6">
       <div className="sticky top-0 z-20 lg:hidden">
         <MobilePageBar title={developer.name} titleAs="p" backHref={ROUTES.developers} />
       </div>

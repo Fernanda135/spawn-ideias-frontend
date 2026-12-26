@@ -2,6 +2,15 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+/* Páginas com a própria barra do topo ou o próprio rodapé no celular marcam a
+   div principal com data-own-mobile-top-bar ou data-own-mobile-bottom-bar, e
+   o layout esconde os padrões. Com cacheComponents, a página
+   anterior fica no documento escondida com display: none (na própria div ou
+   num elemento acima); a marcação dela não conta, senão a página da tela
+   perde a barra padrão. */
+@custom-variant own-mobile-top-bar (.group\/app:has([data-own-mobile-top-bar]:not([style*="display: none"], [style*="display: none"] *)) &);
+@custom-variant own-mobile-bottom-bar (.group\/app:has([data-own-mobile-bottom-bar]:not([style*="display: none"], [style*="display: none"] *)) &);
+
 /* Light theme */
 @theme static {
   --color-background-canvas: #f6f6f9;
