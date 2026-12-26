@@ -13,5 +13,8 @@ export const ROUTES = {
 } as const;
 
 export const gameHref = (id: string) => `/games/${id}`;
+/** Nova publicação com o jogo já escolhido. */
+export const newPostAboutGameHref = (gameId: string) =>
+  `/new-post?game=${encodeURIComponent(gameId)}`;
 export const postHref = (id: string) => `/posts/${id}`;
 export const editPostHref = (id: string) => `/my-posts/${id}/edit`;
