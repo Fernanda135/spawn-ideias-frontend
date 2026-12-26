@@ -1,4 +1,4 @@
-import { ArrowLeft, Plus, Search } from "lucide-react";
+import { ArrowLeft, Plus, Search, X } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Avatar } from "@/components/ui/avatar";
@@ -80,8 +80,11 @@ type MobilePageBarProps = {
   title: string;
   /** Use "p" quando a página já tem o próprio h1. */
   titleAs?: "h1" | "p";
-  /** Para onde voltar quando não há página anterior no app. */
-  backHref: string;
+  /** Para onde voltar quando não há página anterior no app. Sem ele, a
+   * barra não tem botão de voltar (como no Perfil, que é uma seção). */
+  backHref?: string;
+  /** "close" (✕) para telas de edição, que se fecham em vez de voltar. */
+  backIcon?: "arrow" | "close";
   action?: ReactNode;
 };
 
@@ -89,17 +92,21 @@ export function MobilePageBar({
   title,
   titleAs: Title = "h1",
   backHref,
+  backIcon = "arrow",
   action,
 }: MobilePageBarProps) {
+  const isClose = backIcon === "close";
   return (
-    <header className={`${BAR_CLASSES} h-14 gap-1 px-2`}>
-      <BackLink
-        fallbackHref={backHref}
-        aria-label="Voltar"
-        className={PLAIN_ICON_CLASSES}
-      >
-        <ArrowLeft aria-hidden />
-      </BackLink>
+    <header className={`${BAR_CLASSES} h-14 gap-1 px-2 ${backHref ? "" : "pl-4"}`}>
+      {backHref && (
+        <BackLink
+          fallbackHref={backHref}
+          aria-label={isClose ? "Fechar" : "Voltar"}
+          className={PLAIN_ICON_CLASSES}
+        >
+          {isClose ? <X aria-hidden /> : <ArrowLeft aria-hidden />}
+        </BackLink>
+      )}
       <Title className="type-title mr-auto truncate font-sans">{title}</Title>
       {action}
     </header>

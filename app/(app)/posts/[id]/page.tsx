@@ -1,10 +1,9 @@
-import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GameCover } from "@/components/game/game-cover";
-import { BackLink } from "@/components/layout/back-link";
+import { PageBackLink } from "@/components/layout/back-link";
 import { MobilePageBar } from "@/components/layout/top-bar";
 import { CommentsSection } from "@/components/post/comments-section";
 import { GameReference, SuggestedGenre } from "@/components/post/post-parts";
@@ -44,13 +43,7 @@ export default async function PostPage({ params }: PageProps<"/posts/[id]">) {
       <div className="sticky top-0 z-20 lg:hidden">
         <MobilePageBar title="Publicação" titleAs="p" backHref={ROUTES.home} />
       </div>
-      <BackLink
-        fallbackHref={ROUTES.home}
-        className="type-meta mb-4 inline-flex items-center gap-1.5 rounded-sm text-text-secondary hover:text-text-primary focus-visible:outline-2 focus-visible:outline-brand-primary max-lg:hidden"
-      >
-        <ArrowLeft aria-hidden className="size-4" />
-        Voltar
-      </BackLink>
+      <PageBackLink fallbackHref={ROUTES.home}>Voltar</PageBackLink>
 
       <div className="flex items-start gap-6">
         <div className="flex min-w-0 flex-1 flex-col gap-2 lg:gap-5">
