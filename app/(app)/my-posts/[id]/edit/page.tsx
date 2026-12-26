@@ -1,16 +1,29 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { updatePost } from "@/app/(app)/posts/actions";
 import { CategoryHelp } from "@/components/post/category-help";
 import { PostForm } from "@/components/post/post-form";
+import { PageLoader } from "@/components/ui/page-loader";
 import { CURRENT_USER, getPost, PLATFORM_GAMES } from "@/lib/mock-data";
 import { ROUTES } from "@/lib/routes";
 
 export const metadata: Metadata = { title: "Editar publicação | Spawn Ideias" };
 
-export default async function EditPostPage({
+export default function EditPostPage({ params }: PageProps<"/my-posts/[id]/edit">) {
+  return (
+    <Suspense fallback={<PageLoader />}>
+      <EditPostContent params={params} />
+    </Suspense>
+  );
+}
+
+// Lê o id da URL dentro do Suspense acima, para a navegação ser instantânea.
+async function EditPostContent({
   params,
-}: PageProps<"/my-posts/[id]/edit">) {
+}: {
+  params: PageProps<"/my-posts/[id]/edit">["params"];
+}) {
   const { id } = await params;
   const data = getPost(id);
   // Só quem publicou pode editar.
