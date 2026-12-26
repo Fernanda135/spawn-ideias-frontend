@@ -5,6 +5,8 @@ import type { ReactNode } from "react";
 export type FieldProps = {
   label: string;
   optional?: boolean;
+  /** Texto curto ao lado do rótulo, como "Do jogo que você imagina". */
+  note?: string;
   hint?: string;
   error?: string;
 };
@@ -22,6 +24,7 @@ const CONTROL_CLASSES =
 export function Field({
   label,
   optional,
+  note,
   hint,
   error,
   children,
@@ -35,6 +38,9 @@ export function Field({
         {label}
         {optional && (
           <span className="type-meta ml-2 text-text-tertiary">Opcional</span>
+        )}
+        {note && (
+          <span className="type-caption ml-2 text-text-tertiary">{note}</span>
         )}
       </label>
       {children({

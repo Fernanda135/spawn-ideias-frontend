@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { Tag } from "@/components/ui/tag";
 import { formatCount } from "@/lib/format";
 import type { Game } from "@/lib/types";
+import { GameCover } from "./game-cover";
 
 type ManagedGameCardProps = {
   game: Game;
@@ -30,12 +30,10 @@ export function ManagedGameCard({
   return (
     <article className="flex flex-col gap-3.5 rounded-2xl border border-border-default bg-surface-default p-4">
       <div className="flex gap-3.5">
-        <Image
+        <GameCover
           src={game.coverUrl}
-          alt=""
-          width={84}
-          height={112}
-          className="h-28 w-21 shrink-0 rounded-[10px] object-cover"
+          sizes="84px"
+          className="h-28 w-21 rounded-[10px]"
         />
         <div className="flex min-w-0 flex-col gap-1.5">
           <Tag>{game.genre}</Tag>

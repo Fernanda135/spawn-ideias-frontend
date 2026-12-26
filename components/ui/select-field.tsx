@@ -14,6 +14,7 @@ type SelectFieldProps = FieldProps &
 export function SelectField({
   label,
   optional,
+  note,
   hint,
   error,
   options,
@@ -21,7 +22,7 @@ export function SelectField({
   ...props
 }: SelectFieldProps) {
   return (
-    <Field label={label} optional={optional} hint={hint} error={error}>
+    <Field label={label} optional={optional} note={note} hint={hint} error={error}>
       {({ className, ...control }) => (
         <div className="relative">
           <select

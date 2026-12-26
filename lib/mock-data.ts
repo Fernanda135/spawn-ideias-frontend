@@ -29,29 +29,43 @@ export function picsum(seed: string, width: number, height: number) {
 const cover = (seed: string) => picsum(seed, 480, 640);
 
 const TORRE: Game = {
+  id: "torre-sem-fim",
   name: "Torre Sem Fim",
   genre: "Roguelike",
   developer: "Lumen Studio",
   coverUrl: cover("torre-sem-fim"),
 };
 const ECOS: Game = {
+  id: "ecos-de-vidro",
   name: "Ecos de Vidro",
   genre: "Aventura",
   developer: "Vela Jogos",
   coverUrl: cover("ecos-de-vidro"),
 };
 const BLOCO: Game = {
+  id: "bloco-a-bloco",
   name: "Bloco a Bloco",
   genre: "Sandbox",
   developer: "Oficina 8",
   coverUrl: cover("bloco-a-bloco"),
 };
+// Jogo externo: adicionado por um jogador, sem desenvolvedor na plataforma.
 const SINAL: Game = {
+  id: "sinal-verde",
   name: "Sinal Verde",
   genre: "Terror",
-  developer: "Brasa Games",
   coverUrl: cover("sinal-verde"),
 };
+const FORJA: Game = {
+  id: "pequena-forja",
+  name: "Pequena Forja",
+  genre: "Simulação",
+  developer: "Lumen Studio",
+  coverUrl: cover("pequena-forja"),
+};
+
+/** Jogos que podem ser escolhidos numa publicação. */
+export const PLATFORM_GAMES: Game[] = [TORRE, ECOS, BLOCO, SINAL, FORJA];
 
 const BASE_POSTS: FeedPost[] = [
   {
@@ -121,10 +135,10 @@ export const FEED_POSTS: FeedPost[] = Array.from({ length: FEED_SIZE }, (_, i) =
 });
 
 export const TOP_GAMES = [
-  { ...TORRE, slug: "torre-sem-fim", posts: 312 },
-  { ...ECOS, slug: "ecos-de-vidro", posts: 208 },
-  { ...BLOCO, slug: "bloco-a-bloco", posts: 177 },
-  { ...SINAL, slug: "sinal-verde", posts: 96 },
+  { ...TORRE, posts: 312 },
+  { ...ECOS, posts: 208 },
+  { ...BLOCO, posts: 177 },
+  { ...SINAL, posts: 96 },
 ];
 
 export const SUGGESTED_DEVELOPERS: { developer: Person; followers: number }[] = [
