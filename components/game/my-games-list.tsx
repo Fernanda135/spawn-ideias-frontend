@@ -93,7 +93,7 @@ export function MyGamesList({
       <Modal
         open={toDelete !== null}
         onClose={() => setToDelete(null)}
-        title="Excluir jogo?"
+        title={toDelete ? `Excluir ${toDelete.name}?` : "Excluir jogo?"}
         actions={
           <>
             <Button variant="ghost" onClick={() => setToDelete(null)}>
@@ -106,7 +106,7 @@ export function MyGamesList({
         }
       >
         {toDelete &&
-          `"${toDelete.name}" sai da plataforma junto com ${toDelete.posts === 1 ? "a 1 publicação" : `as ${formatNumber(toDelete.posts)} publicações`} sobre ele. Isso não pode ser desfeito.`}
+          `O jogo sai da lista e ${toDelete.posts === 1 ? "a 1 publicação vinculada a ele fica" : `as ${formatNumber(toDelete.posts)} publicações vinculadas a ele ficam`} sem jogo. Isso não pode ser desfeito.`}
       </Modal>
     </>
   );

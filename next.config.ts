@@ -8,8 +8,9 @@ const nextConfig: NextConfig = {
     remotePatterns: [new URL("https://picsum.photos/seed/**")],
   },
   experimental: {
-    // A foto do cadastro pode ter até 2 MB; o limite padrão é 1 MB.
-    serverActions: { bodySizeLimit: "3mb" },
+    // A capa do jogo pode ter até 5 MB (a foto do cadastro, 2 MB); o limite
+    // padrão é 1 MB.
+    serverActions: { bodySizeLimit: "6mb" },
   },
   partialPrefetching: true,
   turbopack: {

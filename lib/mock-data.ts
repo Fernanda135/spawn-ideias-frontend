@@ -129,6 +129,7 @@ const FORJA: Game = {
   genre: "Simulação",
   developer: "Lumen Studio",
   coverUrl: cover("pequena-forja"),
+  site: "pequenaforja.example",
   description: "Simulador aconchegante de ferraria em uma vila pequena.",
 };
 
