@@ -2,9 +2,10 @@
 
 import { redirect } from "next/navigation";
 import { TITLE_MAX_LENGTH } from "@/lib/posts";
+import { ROUTES } from "@/lib/routes";
 import { GENRES } from "@/lib/types";
 
-export type NewPostState = {
+export type PostFormState = {
   errors: {
     game?: string;
     genre?: string;
@@ -27,12 +28,7 @@ function validateCover(cover: FormDataEntryValue | null) {
   }
 }
 
-// Ainda não há backend: nada é gravado. Com a API pronta, crie a publicação
-// (e o jogo externo, se houver) antes do redirect.
-export async function createPost(
-  _state: NewPostState,
-  formData: FormData,
-): Promise<NewPostState> {
+function validatePost(formData: FormData): PostFormState["errors"] {
   const isIdea = readField(formData, "category") === "idea";
   const gameId = readField(formData, "gameId");
   const externalName = readField(formData, "externalGameName");
@@ -42,7 +38,7 @@ export async function createPost(
   const body = readField(formData, "body");
 
   const hasExternalGame = externalName !== "" && GENRES.includes(externalGenre);
-  const errors: NewPostState["errors"] = {
+  return {
     game: isIdea
       ? undefined
       : !gameId && !hasExternalGame
@@ -58,7 +54,28 @@ export async function createPost(
         : undefined,
     body: body ? undefined : "Escreva o conteúdo",
   };
-  if (Object.values(errors).some(Boolean)) return { errors };
+}
 
-  redirect("/");
+const hasErrors = (errors: PostFormState["errors"]) =>
+  Object.values(errors).some(Boolean);
+
+// Ainda não há backend: nada é gravado. Com a API pronta, crie ou atualize a
+// publicação (e o jogo externo, se houver) antes do redirect.
+export async function createPost(
+  _state: PostFormState,
+  formData: FormData,
+): Promise<PostFormState> {
+  const errors = validatePost(formData);
+  if (hasErrors(errors)) return { errors };
+  redirect(ROUTES.home);
+}
+
+export async function updatePost(
+  _state: PostFormState,
+  formData: FormData,
+): Promise<PostFormState> {
+  const errors = validatePost(formData);
+  if (hasErrors(errors)) return { errors };
+  // Com a API: atualize a publicação formData.get("postId").
+  redirect(ROUTES.myPosts);
 }
