@@ -1,9 +1,5 @@
-import { BanterLoader } from "@/components/ui/banter-loader";
+import { PageLoader } from "@/components/ui/page-loader";
 
 export default function Loading() {
-  return (
-    <div className="flex min-h-[60dvh] items-center justify-center">
-      <BanterLoader />
-    </div>
-  );
+  return <PageLoader />;
 }

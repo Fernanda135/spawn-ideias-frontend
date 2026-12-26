@@ -9,6 +9,8 @@ export const TOAST_MESSAGES = {
   postCreated: "Publicação criada",
   postUpdated: "Alterações salvas",
   profileUpdated: "Perfil atualizado",
+  gameCreated: "Jogo cadastrado",
+  gameUpdated: "Alterações salvas",
 } as const;
 
 export type ToastKey = keyof typeof TOAST_MESSAGES;

@@ -11,7 +11,7 @@ import { ThemeToggle } from "./theme-toggle";
 
 const BAR_CLASSES =
   "flex items-center border-b border-border-default bg-surface-default";
-const PLAIN_ICON_CLASSES =
+export const PLAIN_ICON_CLASSES =
   "flex size-10 items-center justify-center rounded-[10px] hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-brand-primary [&_svg]:size-5";
 
 export function SearchForm() {

@@ -1,10 +1,12 @@
 import { Globe } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { GameCard } from "@/components/game/game-card";
 import { GameRow } from "@/components/game/game-row";
 import { FollowButton } from "@/components/home/follow-button";
 import { PageBackLink } from "@/components/layout/back-link";
+import { DetailPageFallback } from "@/components/layout/detail-page-fallback";
 import { MobilePageBar } from "@/components/layout/top-bar";
 import { PostsSection } from "@/components/post/posts-section";
 import { Avatar } from "@/components/ui/avatar";
@@ -21,9 +23,28 @@ export async function generateMetadata({
   return { title: `${data?.developer.name ?? "Desenvolvedor"} | Spawn Ideias` };
 }
 
-export default async function DeveloperPage({
+export default function DeveloperPage({ params }: PageProps<"/developers/[id]">) {
+  return (
+    <Suspense
+      fallback={
+        <DetailPageFallback
+          title="Desenvolvedor"
+          backHref={ROUTES.developers}
+          backLabel="Desenvolvedores"
+        />
+      }
+    >
+      <DeveloperContent params={params} />
+    </Suspense>
+  );
+}
+
+// Lê o id da URL dentro do Suspense acima, para a navegação ser instantânea.
+async function DeveloperContent({
   params,
-}: PageProps<"/developers/[id]">) {
+}: {
+  params: PageProps<"/developers/[id]">["params"];
+}) {
   const { id } = await params;
   const data = getDeveloperPage(id);
   if (!data) notFound();

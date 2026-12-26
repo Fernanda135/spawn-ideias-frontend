@@ -2,9 +2,11 @@ import { Link2, Plus } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { GameCover } from "@/components/game/game-cover";
 import { FollowButton } from "@/components/home/follow-button";
 import { PageBackLink } from "@/components/layout/back-link";
+import { DetailPageFallback } from "@/components/layout/detail-page-fallback";
 import { MobilePageBar } from "@/components/layout/top-bar";
 import { PostsSection } from "@/components/post/posts-section";
 import { Avatar } from "@/components/ui/avatar";
@@ -24,7 +26,28 @@ export async function generateMetadata({
   return { title: `${data?.game.name ?? "Jogo"} | Spawn Ideias` };
 }
 
-export default async function GamePage({ params }: PageProps<"/games/[id]">) {
+export default function GamePage({ params }: PageProps<"/games/[id]">) {
+  return (
+    <Suspense
+      fallback={
+        <DetailPageFallback
+          title="Jogo"
+          backHref={ROUTES.games}
+          backLabel="Jogos"
+        />
+      }
+    >
+      <GameContent params={params} />
+    </Suspense>
+  );
+}
+
+// Lê o id da URL dentro do Suspense acima, para a navegação ser instantânea.
+async function GameContent({
+  params,
+}: {
+  params: PageProps<"/games/[id]">["params"];
+}) {
   const { id } = await params;
   const data = getGame(id);
   if (!data) notFound();

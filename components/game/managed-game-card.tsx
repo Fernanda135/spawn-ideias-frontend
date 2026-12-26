@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Tag } from "@/components/ui/tag";
 import { formatCount } from "@/lib/format";
 import type { Game } from "@/lib/types";
@@ -11,6 +12,8 @@ type ManagedGameCardProps = {
   suggestions: number;
   complaints: number;
   unanswered: number;
+  /** Página para gerenciar o jogo e responder às publicações. */
+  href: string;
   onEdit: () => void;
   onDelete: () => void;
 };
@@ -21,6 +24,7 @@ export function ManagedGameCard({
   suggestions,
   complaints,
   unanswered,
+  href,
   onEdit,
   onDelete,
 }: ManagedGameCardProps) {
@@ -37,7 +41,14 @@ export function ManagedGameCard({
         />
         <div className="flex min-w-0 flex-col gap-1.5">
           <Tag>{game.genre}</Tag>
-          <h3 className="type-medium">{game.name}</h3>
+          <h3 className="type-medium">
+            <Link
+              href={href}
+              className="rounded-sm hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+            >
+              {game.name}
+            </Link>
+          </h3>
           <p className="type-meta text-text-secondary">{description}</p>
         </div>
       </div>
@@ -50,9 +61,13 @@ export function ManagedGameCard({
         </Tag>
       </div>
       <div className="flex items-center gap-3.5">
-        <span className="type-meta mr-auto text-brand-link">
-          {unanswered > 0 && `${unanswered} sem comentário seu`}
-        </span>
+        {unanswered > 0 ? (
+          <Link href={href} className={`${actionClasses} mr-auto text-brand-link`}>
+            {unanswered} aguardando resposta
+          </Link>
+        ) : (
+          <span className="type-meta mr-auto text-text-tertiary">Tudo respondido</span>
+        )}
         <button
           type="button"
           onClick={onEdit}

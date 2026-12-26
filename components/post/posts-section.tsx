@@ -1,6 +1,6 @@
 "use client";
 
-import { MessageSquarePlus, Search, SearchX } from "lucide-react";
+import { CheckCheck, MessageSquarePlus, Search, SearchX } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Button, buttonClasses } from "@/components/ui/button";
@@ -11,7 +11,7 @@ import type { FeedPost } from "@/lib/mock-data";
 import { postHref } from "@/lib/routes";
 import { PostCard } from "./post-card";
 
-type PostsTab = "all" | "update" | "complaint";
+type PostsTab = "awaiting" | "all" | "update" | "complaint";
 type PostsOrder = "recent" | "liked";
 
 const TABS: { value: PostsTab; label: string; shortLabel?: string }[] = [
@@ -19,6 +19,8 @@ const TABS: { value: PostsTab; label: string; shortLabel?: string }[] = [
   { value: "update", label: "Sugestões de atualização", shortLabel: "Sugestões" },
   { value: "complaint", label: "Reclamações" },
 ];
+
+const AWAITING_TAB = { value: "awaiting" as const, label: "Sem resposta" };
 
 /** Para comparar sem diferença de maiúsculas e acentos. */
 const normalize = (text: string) =>
@@ -41,6 +43,11 @@ type PostsSectionProps = {
   defaultOrder?: PostsOrder;
   /** Com ele, a seção tem um campo de busca (título e texto). */
   searchPlaceholder?: string;
+  /** Com mais de um jogo, a seção tem o filtro "Todos os jogos". */
+  games?: { id: string; name: string }[];
+  /** Em Meus jogos: abre na aba "Sem resposta", com as publicações que o
+   * desenvolvedor ainda não comentou. */
+  awaitingTab?: boolean;
 };
 
 /** Publicações sobre um jogo ou sobre os jogos de um desenvolvedor. */
@@ -51,20 +58,27 @@ export function PostsSection({
   showGame = true,
   defaultOrder = "recent",
   searchPlaceholder,
+  games = [],
+  awaitingTab = false,
 }: PostsSectionProps) {
-  const [tab, setTab] = useState<PostsTab>("all");
+  const tabs = awaitingTab ? [AWAITING_TAB, ...TABS] : TABS;
+  const [tab, setTab] = useState<PostsTab>(awaitingTab ? "awaiting" : "all");
   const [order, setOrder] = useState<PostsOrder>(defaultOrder);
   const [query, setQuery] = useState("");
+  const [gameId, setGameId] = useState("");
   const search = normalize(query.trim());
 
   const visible = posts
-    .filter((post) => tab === "all" || post.category === tab)
+    .filter((post) =>
+      tab === "awaiting" ? post.awaitingReply : tab === "all" || post.category === tab,
+    )
+    .filter((post) => !gameId || post.game?.id === gameId)
     .filter((post) => !search || normalize(`${post.title} ${post.body}`).includes(search));
   if (order === "liked") visible.sort((a, b) => b.likes - a.likes);
 
   return (
     <section
-      aria-label={heading ? undefined : "Publicações sobre o jogo"}
+      aria-label={heading ? undefined : "Publicações"}
       aria-labelledby={heading ? "posts-heading" : undefined}
       className="flex flex-col lg:gap-4"
     >
@@ -78,7 +92,7 @@ export function PostsSection({
         ) : (
           <Tabs
             label="Filtrar publicações"
-            items={TABS}
+            items={tabs}
             value={tab}
             onChange={setTab}
             className="mr-auto max-lg:gap-5"
@@ -100,6 +114,15 @@ export function PostsSection({
             />
           </label>
         )}
+        {games.length > 1 && (
+          <FilterSelect
+            label="Todos os jogos"
+            options={games.map((game) => ({ value: game.id, label: game.name }))}
+            value={gameId}
+            onChange={setGameId}
+            className="w-fit shrink-0"
+          />
+        )}
         <FilterSelect
           label="Ordenar publicações"
           options={ORDER_OPTIONS}
@@ -120,7 +143,13 @@ export function PostsSection({
         </ul>
       ) : (
         <div className="max-lg:p-4">
-          {search ? (
+          {tab === "awaiting" && !search ? (
+            <EmptyState
+              icon={CheckCheck}
+              title="Tudo respondido"
+              description="Você já comentou em todas as publicações deste jogo."
+            />
+          ) : search ? (
             <EmptyState
               icon={SearchX}
               title="Nenhuma publicação encontrada"
@@ -138,7 +167,7 @@ export function PostsSection({
               description={
                 tab === "all"
                   ? "Ninguém publicou sobre isso ainda. Que tal ser o primeiro?"
-                  : "Ainda não há publicações deste tipo sobre o jogo."
+                  : "Ainda não há publicações deste tipo por aqui."
               }
               action={
                 <Link href={newPostHref} className={buttonClasses({ variant: "soft" })}>

@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { GameCover } from "@/components/game/game-cover";
 import { PageBackLink } from "@/components/layout/back-link";
+import { DetailPageFallback } from "@/components/layout/detail-page-fallback";
 import { MobilePageBar } from "@/components/layout/top-bar";
 import { CommentsSection } from "@/components/post/comments-section";
 import { GameReference, SuggestedGenre } from "@/components/post/post-parts";
@@ -25,7 +27,29 @@ export async function generateMetadata({
   return { title: `${data?.post.title ?? "Publicação"} | Spawn Ideias` };
 }
 
-export default async function PostPage({ params }: PageProps<"/posts/[id]">) {
+export default function PostPage({ params }: PageProps<"/posts/[id]">) {
+  return (
+    <Suspense
+      fallback={
+        <DetailPageFallback
+          title="Publicação"
+          backHref={ROUTES.home}
+          backLabel="Voltar"
+          ownBottomBar
+        />
+      }
+    >
+      <PostContent params={params} />
+    </Suspense>
+  );
+}
+
+// Lê o id da URL dentro do Suspense acima, para a navegação ser instantânea.
+async function PostContent({
+  params,
+}: {
+  params: PageProps<"/posts/[id]">["params"];
+}) {
   const { id } = await params;
   const data = getPost(id);
   if (!data) notFound();
