@@ -28,6 +28,8 @@ export type Game = {
   developer?: string;
   coverUrl?: string;
   description?: string;
+  /** Site do jogo, sem "https://", como "torresemfim.example". */
+  site?: string;
 };
 
 export const GENRES = [

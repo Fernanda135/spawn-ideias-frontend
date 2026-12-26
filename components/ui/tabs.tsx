@@ -1,6 +1,7 @@
 type TabsProps<T extends string> = {
   label: string;
-  items: { value: T; label: string }[];
+  /** shortLabel: nome curto para o celular, quando o nome não cabe. */
+  items: { value: T; label: string; shortLabel?: string }[];
   value: T;
   onChange: (value: T) => void;
 };
@@ -21,9 +22,16 @@ export function Tabs<T extends string>({
             type="button"
             aria-pressed={active}
             onClick={() => onChange(item.value)}
-            className={`type-label cursor-pointer border-b-2 pt-1 pb-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary ${active ? "border-brand-primary text-text-primary" : "border-transparent text-text-tertiary hover:text-text-secondary"}`}
+            className={`type-label cursor-pointer border-b-2 whitespace-nowrap pt-1 pb-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary ${active ? "border-brand-primary text-text-primary" : "border-transparent text-text-tertiary hover:text-text-secondary"}`}
           >
-            {item.label}
+            {item.shortLabel ? (
+              <>
+                <span className="lg:hidden">{item.shortLabel}</span>
+                <span className="max-lg:hidden">{item.label}</span>
+              </>
+            ) : (
+              item.label
+            )}
           </button>
         );
       })}
