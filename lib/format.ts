@@ -24,3 +24,8 @@ export function formatTimeAgo(minutes: number) {
 export function formatCount(value: number, singular: string, plural: string) {
   return `${formatNumber(value)} ${value === 1 ? singular : plural}`;
 }
+
+/** "A", "A e B", "A, B e C". */
+export function formatList(items: string[]) {
+  return new Intl.ListFormat("pt-BR", { style: "long", type: "conjunction" }).format(items);
+}

@@ -41,6 +41,8 @@ type PostsSectionProps = {
   defaultOrder?: PostsOrder;
   /** Com ele, a seção tem um campo de busca (título e texto). */
   searchPlaceholder?: string;
+  /** Com mais de um jogo, a seção tem o filtro "Todos os jogos". */
+  games?: { id: string; name: string }[];
 };
 
 /** Publicações sobre um jogo ou sobre os jogos de um desenvolvedor. */
@@ -51,20 +53,23 @@ export function PostsSection({
   showGame = true,
   defaultOrder = "recent",
   searchPlaceholder,
+  games = [],
 }: PostsSectionProps) {
   const [tab, setTab] = useState<PostsTab>("all");
   const [order, setOrder] = useState<PostsOrder>(defaultOrder);
   const [query, setQuery] = useState("");
+  const [gameId, setGameId] = useState("");
   const search = normalize(query.trim());
 
   const visible = posts
     .filter((post) => tab === "all" || post.category === tab)
+    .filter((post) => !gameId || post.game?.id === gameId)
     .filter((post) => !search || normalize(`${post.title} ${post.body}`).includes(search));
   if (order === "liked") visible.sort((a, b) => b.likes - a.likes);
 
   return (
     <section
-      aria-label={heading ? undefined : "Publicações sobre o jogo"}
+      aria-label={heading ? undefined : "Publicações"}
       aria-labelledby={heading ? "posts-heading" : undefined}
       className="flex flex-col lg:gap-4"
     >
@@ -99,6 +104,15 @@ export function PostsSection({
               className="type-meta h-9 w-full rounded-[10px] border border-border-strong bg-surface-default pr-3 pl-9 placeholder:text-text-tertiary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary max-sm:text-base lg:h-8.5"
             />
           </label>
+        )}
+        {games.length > 1 && (
+          <FilterSelect
+            label="Todos os jogos"
+            options={games.map((game) => ({ value: game.id, label: game.name }))}
+            value={gameId}
+            onChange={setGameId}
+            className="w-fit shrink-0"
+          />
         )}
         <FilterSelect
           label="Ordenar publicações"
@@ -138,7 +152,7 @@ export function PostsSection({
               description={
                 tab === "all"
                   ? "Ninguém publicou sobre isso ainda. Que tal ser o primeiro?"
-                  : "Ainda não há publicações deste tipo sobre o jogo."
+                  : "Ainda não há publicações deste tipo por aqui."
               }
               action={
                 <Link href={newPostHref} className={buttonClasses({ variant: "soft" })}>

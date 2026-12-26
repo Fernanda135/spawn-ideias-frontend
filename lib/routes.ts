@@ -10,6 +10,8 @@ export const ROUTES = {
   editProfile: "/profile/edit",
   following: "/profile/following",
   myComments: "/profile/comments",
+  followers: "/profile/followers",
+  gamePosts: "/profile/game-posts",
 } as const;
 
 export const developerHref = (id: string) => `/developers/${id}`;

@@ -33,6 +33,10 @@ export type CurrentUser = Person & {
   memberSince: string;
   passwordChanged: string;
   stats: { posts: number; likes: number; comments: number };
+  /** Só para desenvolvedor. */
+  bio?: string;
+  /** Só para desenvolvedor: site, sem "https://". */
+  site?: string;
 };
 
 /** Jogadora de exemplo: autora das publicações e comentários de exemplo. */
@@ -54,9 +58,11 @@ const LUMEN_STUDIO_USER: CurrentUser = {
   tone: "mint",
   role: "developer",
   email: "contato@lumenstudio.example",
-  memberSince: "ago. 2023",
+  memberSince: "jan. 2024",
   passwordChanged: "há 1 mês",
-  stats: { posts: 0, likes: 0, comments: 48 },
+  stats: { posts: 5, likes: 0, comments: 18 },
+  bio: "Estúdio independente de Recife. Fazemos roguelikes para jogar no sofá.",
+  site: "lumenstudio.example",
 };
 
 // Quem está logado enquanto não há login de verdade: troque para "player"
@@ -672,6 +678,30 @@ const RECENCY = [
   "há 3 dias",
   "há 4 dias",
 ];
+
+export type Follower = Person & {
+  /** Há quantos dias começou a seguir. */
+  followedDaysAgo: number;
+  /** Mês em que começou a seguir, como "dez. 2026". */
+  since: string;
+};
+
+/** Quem segue o estúdio logado, dos mais recentes para os mais antigos. */
+export const MY_FOLLOWERS: Follower[] = [
+  { name: "João Pedro", initials: "JP", tone: "mint", followedDaysAgo: 2, since: "dez. 2026" },
+  { name: "Rafael Beta", initials: "RB", tone: "coral", followedDaysAgo: 6, since: "dez. 2026" },
+  { name: "Tati Souza", initials: "TS", tone: "sky", followedDaysAgo: 12, since: "dez. 2026" },
+  { name: "Kauê Ramos", initials: "KR", tone: "sand", followedDaysAgo: 25, since: "dez. 2026" },
+  { name: "Marina Alves", initials: "MA", tone: "lavender", followedDaysAgo: 41, since: "nov. 2026" },
+];
+
+/** O estúdio logado: ele, os jogos dele e as publicações sobre eles.
+ * Logado como jogador, não há estúdio. */
+export function getMyStudio() {
+  if (CURRENT_USER.role !== "developer") return undefined;
+  const developer = getDeveloper(CURRENT_USER.name);
+  return developer && getDeveloperPage(developer.id);
+}
 
 export function getPost(id: string) {
   const post = [...FEED_POSTS, ...MARINA_POSTS, ...GAME_ONLY_POSTS].find(
