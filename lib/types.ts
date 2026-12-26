@@ -27,6 +27,7 @@ export type Game = {
   /** Sem desenvolvedor, é um jogo externo: adicionado por um jogador. */
   developer?: string;
   coverUrl?: string;
+  description?: string;
 };
 
 export const GENRES = [

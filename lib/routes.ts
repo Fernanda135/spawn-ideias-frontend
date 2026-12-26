@@ -8,3 +8,5 @@ export const ROUTES = {
   newPost: "/new-post",
   search: "/search",
 } as const;
+
+export const postHref = (id: string) => `/posts/${id}`;

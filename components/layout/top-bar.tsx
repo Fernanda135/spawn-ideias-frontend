@@ -77,17 +77,24 @@ export function MobileTopBar() {
 
 type MobilePageBarProps = {
   title: string;
+  /** Use "p" quando a página já tem o próprio h1. */
+  titleAs?: "h1" | "p";
   backHref: string;
   action?: ReactNode;
 };
 
-export function MobilePageBar({ title, backHref, action }: MobilePageBarProps) {
+export function MobilePageBar({
+  title,
+  titleAs: Title = "h1",
+  backHref,
+  action,
+}: MobilePageBarProps) {
   return (
     <header className={`${BAR_CLASSES} h-14 gap-1 px-2`}>
       <Link href={backHref} aria-label="Voltar" className={PLAIN_ICON_CLASSES}>
         <ArrowLeft aria-hidden />
       </Link>
-      <h1 className="type-title mr-auto truncate font-sans">{title}</h1>
+      <Title className="type-title mr-auto truncate font-sans">{title}</Title>
       {action}
     </header>
   );
