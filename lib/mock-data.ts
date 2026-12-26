@@ -227,18 +227,22 @@ export const FEED_POSTS: FeedPost[] = Array.from({ length: FEED_SIZE }, (_, i) =
   return { ...post, id: `${post.id}-${i + 1}`, baseId: post.id };
 });
 
-export type GameWithPosts = Game & { posts: number };
+export type GameWithPosts = Game & {
+  posts: number;
+  /** Há quantos dias o jogo entrou na plataforma, para a aba Recentes. */
+  addedDaysAgo: number;
+};
 
 /** Jogos da página Jogos, dos mais comentados para os menos. */
 export const GAMES: GameWithPosts[] = [
-  { ...TORRE, posts: 312 },
-  { ...ECOS, posts: 208 },
-  { ...BLOCO, posts: 177 },
-  { ...SINAL, posts: 96 },
-  { ...NEON, posts: 61 },
-  { ...ARENA, posts: 43 },
-  { ...MARE, posts: 27 },
-  { ...FORJA, posts: 24 },
+  { ...TORRE, posts: 312, addedDaysAgo: 420 },
+  { ...ECOS, posts: 208, addedDaysAgo: 300 },
+  { ...BLOCO, posts: 177, addedDaysAgo: 150 },
+  { ...SINAL, posts: 96, addedDaysAgo: 40 },
+  { ...NEON, posts: 61, addedDaysAgo: 12 },
+  { ...ARENA, posts: 43, addedDaysAgo: 90 },
+  { ...MARE, posts: 27, addedDaysAgo: 3 },
+  { ...FORJA, posts: 24, addedDaysAgo: 7 },
 ];
 
 export const TOP_GAMES = GAMES.slice(0, 4);
