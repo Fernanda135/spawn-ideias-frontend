@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { SESSION_COOKIE, SESSION_MAX_AGE } from "@/lib/session";
 import { isValidPassword } from "@/lib/password";
+import { validateEmail, validatePhoto } from "@/lib/validation";
 import type { UserRole } from "@/lib/types";
 
 export type AuthFormState = {
@@ -23,20 +24,10 @@ export type AuthFormState = {
   };
 };
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const SITE_PATTERN = /^(https?:\/\/)?[^\s/.]+(\.[^\s/.]+)+(\/\S*)?$/i;
-const PHOTO_TYPES = ["image/png", "image/jpeg"];
-const MAX_PHOTO_BYTES = 2 * 1024 * 1024;
 
 function readField(formData: FormData, field: string) {
   return String(formData.get(field) ?? "");
-}
-
-function validateEmail(email: string) {
-  if (!email) return "Informe seu e-mail.";
-  if (!EMAIL_PATTERN.test(email)) {
-    return "Digite um e-mail válido, como nome@exemplo.com.";
-  }
 }
 
 // Autenticação simulada: ainda não há backend, então nenhuma conta é gravada
@@ -45,16 +36,6 @@ function validateEmail(email: string) {
 function validatePassword(password: string) {
   if (!isValidPassword(password)) {
     return "Use pelo menos 8 caracteres, com uma letra e um número.";
-  }
-}
-
-// O campo de foto é opcional: sem arquivo, o navegador envia um File vazio.
-function validatePhoto(photo: FormDataEntryValue | null) {
-  if (!(photo instanceof File) || photo.size === 0) return;
-  if (!PHOTO_TYPES.includes(photo.type))
-    return "Escolha uma imagem PNG ou JPG.";
-  if (photo.size > MAX_PHOTO_BYTES) {
-    return "A imagem passa de 2 MB. Escolha uma menor.";
   }
 }
 
