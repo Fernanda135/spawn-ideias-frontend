@@ -92,6 +92,7 @@ const TORRE: Game = {
   genre: "Roguelike",
   developer: "Lumen Studio",
   coverUrl: cover("torre-sem-fim"),
+  site: "torresemfim.example",
   description:
     "Roguelike de escalada em que cada andar é gerado na hora. Morreu, recomeça do térreo com o que aprendeu.",
 };
@@ -220,6 +221,91 @@ const BASE_POSTS: Omit<FeedPost, "baseId">[] = [
   },
 ];
 
+// Publicações que aparecem só na página do jogo (o feed usa as de base).
+const GAME_ONLY_BASE: Omit<FeedPost, "baseId">[] = [
+  {
+    id: "chefe-andar-12",
+    author: { name: "João Pedro", initials: "JP", tone: "mint" },
+    timeLabel: "há 3 h",
+    category: "complaint",
+    title: "Chefe do andar 12 trava a partida se morrer durante a fase 2",
+    body: "A tela congela com a música tocando. Só fechando o jogo pelo gerenciador de tarefas.",
+    game: TORRE,
+    likes: 211,
+    comments: 22,
+  },
+  {
+    id: "mapa-andares",
+    author: { name: "Bia Lopes", initials: "BL", tone: "peach" },
+    timeLabel: "há 2 dias",
+    category: "update",
+    title: "Mapa dos andares já visitados na run atual",
+    body: "Depois do andar 20 fica difícil lembrar onde ficou a loja. Um mapa simples, só com as salas vistas, já ajudaria.",
+    game: TORRE,
+    likes: 534,
+    comments: 61,
+  },
+  {
+    id: "farol-diario",
+    author: { name: "Nina Prado", initials: "NP", tone: "sky" },
+    timeLabel: "há 6 h",
+    category: "update",
+    title: "Diário com as pistas que o farol já mostrou",
+    body: "As luzes do farol somem rápido. Um diário com as pistas já vistas evitaria voltar ao mesmo ponto da praia.",
+    game: ECOS,
+    likes: 189,
+    comments: 17,
+  },
+  {
+    id: "forja-fila",
+    author: { name: "Caio Mendes", initials: "CM", tone: "sand" },
+    timeLabel: "há 1 dia",
+    category: "update",
+    title: "Fila de encomendas na bigorna",
+    body: "Hoje dá para forjar uma peça por vez. Uma fila de encomendas deixaria a gente cuidar da loja enquanto a forja trabalha.",
+    game: FORJA,
+    likes: 88,
+    comments: 9,
+  },
+  {
+    id: "neon-chuva",
+    author: { name: "Davi Rocha", initials: "DR", tone: "coral" },
+    timeLabel: "há 8 h",
+    category: "complaint",
+    title: "Na pista com chuva o carro some atrás do reflexo",
+    body: "Com o efeito de chuva ligado, o reflexo do neon cobre o carro na curva da ponte.",
+    game: NEON,
+    likes: 64,
+    comments: 12,
+  },
+  {
+    id: "arena-treino",
+    author: { name: "Lia Moraes", initials: "LM", tone: "mint" },
+    timeLabel: "há 3 dias",
+    category: "update",
+    title: "Modo treino com os golpes na tela",
+    body: "Quem está começando não sabe os comandos dos especiais. Um treino que mostra o golpe na tela ajudaria muito.",
+    game: ARENA,
+    likes: 120,
+    comments: 14,
+  },
+  {
+    id: "mare-tutorial",
+    author: { name: "Kauê Ramos", initials: "KR", tone: "sand" },
+    timeLabel: "há 4 dias",
+    category: "update",
+    title: "Tutorial das marés no primeiro mapa",
+    body: "Perdi três partidas até entender que a maré muda a cada cinco turnos. Um aviso no primeiro mapa resolveria.",
+    game: MARE,
+    likes: 41,
+    comments: 6,
+  },
+];
+const GAME_ONLY_POSTS: FeedPost[] = GAME_ONLY_BASE.map((post) => ({
+  ...post,
+  baseId: post.id,
+}));
+
 // Repete as publicações de base até 15, para o feed ter o que rolar.
 const FEED_SIZE = 15;
 export const FEED_POSTS: FeedPost[] = Array.from({ length: FEED_SIZE }, (_, i) => {
@@ -231,18 +317,23 @@ export type GameWithPosts = Game & {
   posts: number;
   /** Há quantos dias o jogo entrou na plataforma, para a aba Recentes. */
   addedDaysAgo: number;
+  /** Quantas das publicações são sugestões de atualização; o resto são
+   * reclamações (ideias de jogo novo não têm jogo). */
+  updates: number;
+  /** Curtidas somadas das publicações sobre o jogo. */
+  likes: number;
 };
 
 /** Jogos da página Jogos, dos mais comentados para os menos. */
 export const GAMES: GameWithPosts[] = [
-  { ...TORRE, posts: 312, addedDaysAgo: 420 },
-  { ...ECOS, posts: 208, addedDaysAgo: 300 },
-  { ...BLOCO, posts: 177, addedDaysAgo: 150 },
-  { ...SINAL, posts: 96, addedDaysAgo: 40 },
-  { ...NEON, posts: 61, addedDaysAgo: 12 },
-  { ...ARENA, posts: 43, addedDaysAgo: 90 },
-  { ...MARE, posts: 27, addedDaysAgo: 3 },
-  { ...FORJA, posts: 24, addedDaysAgo: 7 },
+  { ...TORRE, posts: 312, addedDaysAgo: 420, updates: 204, likes: 2890 },
+  { ...ECOS, posts: 208, addedDaysAgo: 300, updates: 120, likes: 1740 },
+  { ...BLOCO, posts: 177, addedDaysAgo: 150, updates: 131, likes: 1205 },
+  { ...SINAL, posts: 96, addedDaysAgo: 40, updates: 38, likes: 610 },
+  { ...NEON, posts: 61, addedDaysAgo: 12, updates: 35, likes: 402 },
+  { ...ARENA, posts: 43, addedDaysAgo: 90, updates: 29, likes: 288 },
+  { ...MARE, posts: 27, addedDaysAgo: 3, updates: 15, likes: 140 },
+  { ...FORJA, posts: 24, addedDaysAgo: 7, updates: 18, likes: 171 },
 ];
 
 export const TOP_GAMES = GAMES.slice(0, 4);
@@ -340,8 +431,65 @@ export const MY_POSTS: FeedPost[] = [
   },
 ];
 
+/** Desenvolvedor da plataforma pelo nome, com seguidores e se o usuário segue. */
+export function getDeveloper(name: string) {
+  const followed = FOLLOWING.find((developer) => developer.name === name);
+  if (followed) return { ...followed, following: true };
+  const suggested = SUGGESTED_DEVELOPERS.find(
+    (item) => item.developer.name === name,
+  );
+  if (!suggested) return undefined;
+  return {
+    ...suggested.developer,
+    href: `/developers/${slugify(name)}`,
+    followers: suggested.followers,
+    following: false,
+  };
+}
+
+function slugify(text: string) {
+  return text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+}
+
+/** Página do jogo: o jogo, o desenvolvedor e as publicações sobre ele, das
+ * mais recentes para as mais antigas. */
+export function getGame(id: string) {
+  const game = GAMES.find((item) => item.id === id);
+  if (!game) return undefined;
+  // Uma de cada publicação de base do feed, mais as que só aparecem aqui.
+  const feedPosts = FEED_POSTS.slice(0, BASE_POSTS.length);
+  const posts = [...feedPosts, ...GAME_ONLY_POSTS]
+    .filter((post) => post.game?.id === id)
+    .sort((a, b) => RECENCY.indexOf(a.timeLabel) - RECENCY.indexOf(b.timeLabel));
+  return {
+    game,
+    developer: game.developer ? getDeveloper(game.developer) : undefined,
+    posts,
+  };
+}
+
+// Ordem dos rótulos de tempo dos exemplos, do mais novo para o mais antigo.
+const RECENCY = [
+  "há 2 h",
+  "há 3 h",
+  "há 5 h",
+  "há 6 h",
+  "há 8 h",
+  "há 1 dia",
+  "há 2 dias",
+  "há 3 dias",
+  "há 4 dias",
+];
+
 export function getPost(id: string) {
-  const post = [...FEED_POSTS, ...MY_POSTS].find((item) => item.id === id);
+  const post = [...FEED_POSTS, ...MY_POSTS, ...GAME_ONLY_POSTS].find(
+    (item) => item.id === id,
+  );
   if (!post) return undefined;
   const details = POST_DETAILS[post.baseId];
   if (!details) {
