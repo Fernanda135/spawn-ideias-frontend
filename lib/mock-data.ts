@@ -51,32 +51,6 @@ export type FollowedDeveloper = Person & {
   games: number;
 };
 
-export const FOLLOWING: FollowedDeveloper[] = [
-  {
-    name: "Lumen Studio",
-    initials: "LS",
-    tone: "mint",
-    href: "/developers/lumen-studio",
-    followers: 1284,
-    games: 2,
-  },
-  {
-    name: "Vela Jogos",
-    initials: "VJ",
-    tone: "apricot",
-    href: "/developers/vela-jogos",
-    followers: 642,
-    games: 1,
-  },
-  {
-    name: "Oficina 8",
-    initials: "O8",
-    tone: "blue",
-    href: "/developers/oficina-8",
-    followers: 310,
-    games: 1,
-  },
-];
 
 /** Imagem do Lorem Picsum: a mesma semente sempre devolve a mesma foto. */
 export function picsum(seed: string, width: number, height: number) {
@@ -338,23 +312,112 @@ export const GAMES: GameWithPosts[] = [
 
 export const TOP_GAMES = GAMES.slice(0, 4);
 
-export const SUGGESTED_DEVELOPERS: { developer: Person; followers: number }[] = [
-  {
-    developer: { name: "Brasa Games", initials: "BG", tone: "apricot" },
+export type Developer = Person & {
+  /** Usado no endereço: /developers/<id>. */
+  id: string;
+  href: string;
+  bio: string;
+  followers: number;
+  /** Quantos jogos tem cadastrados na plataforma. */
+  games: number;
+  /** Site, sem "https://". */
+  site?: string;
+  /** Há quantos dias entrou na plataforma, para a aba Novos. */
+  joinedDaysAgo: number;
+  /** Se o usuário segue. */
+  following: boolean;
+};
+
+const developer = (
+  data: Omit<Developer, "href" | "games">,
+): Developer => ({
+  ...data,
+  href: `/developers/${data.id}`,
+  games: GAMES.filter((game) => game.developer === data.name).length,
+});
+
+/** Desenvolvedores da plataforma, dos mais seguidos para os menos. */
+export const PLATFORM_DEVELOPERS: Developer[] = [
+  developer({
+    id: "lumen-studio",
+    name: "Lumen Studio",
+    initials: "LS",
+    tone: "mint",
+    bio: "Estúdio independente de Recife. Fazemos roguelikes para jogar no sofá.",
+    followers: 1284,
+    site: "lumenstudio.example",
+    joinedDaysAgo: 500,
+    following: true,
+  }),
+  developer({
+    id: "vela-jogos",
+    name: "Vela Jogos",
+    initials: "VJ",
+    tone: "apricot",
+    bio: "Aventuras curtas com quebra-cabeças de luz.",
+    followers: 642,
+    joinedDaysAgo: 320,
+    following: true,
+  }),
+  developer({
+    id: "brasa-games",
+    name: "Brasa Games",
+    initials: "BG",
+    tone: "peach",
+    bio: "Corridas arcade cheias de neon.",
     followers: 418,
-  },
-  {
-    developer: { name: "Casa Ruído", initials: "CR", tone: "gray" },
+    joinedDaysAgo: 20,
+    following: false,
+  }),
+  developer({
+    id: "oficina-8",
+    name: "Oficina 8",
+    initials: "O8",
+    tone: "blue",
+    bio: "Ferramentas e jogos de construção.",
+    followers: 310,
+    joinedDaysAgo: 200,
+    following: true,
+  }),
+  developer({
+    id: "casa-ruido",
+    name: "Casa Ruído",
+    initials: "CR",
+    tone: "gray",
+    bio: "Jogos de luta em pixel art.",
     followers: 205,
-  },
+    joinedDaysAgo: 95,
+    following: false,
+  }),
 ];
 
+const person = ({ name, initials, tone }: Developer): Person => ({
+  name,
+  initials,
+  tone,
+});
+
+/** Desenvolvedores que o usuário segue (barra lateral, perfil). */
+export const FOLLOWING: FollowedDeveloper[] = PLATFORM_DEVELOPERS.filter(
+  (item) => item.following,
+).map((item) => ({
+  ...person(item),
+  href: item.href,
+  followers: item.followers,
+  games: item.games,
+}));
+
+/** Sugestões de quem seguir, na home. */
+export const SUGGESTED_DEVELOPERS: { developer: Person; followers: number }[] =
+  PLATFORM_DEVELOPERS.filter((item) => !item.following).map((item) => ({
+    developer: person(item),
+    followers: item.followers,
+  }));
+
 /** Desenvolvedores da plataforma, pelo nome, para avatar e destaque. */
-export const DEVELOPERS: Record<string, Person> = {
-  "Lumen Studio": { name: "Lumen Studio", initials: "LS", tone: "mint" },
-  "Vela Jogos": { name: "Vela Jogos", initials: "VJ", tone: "apricot" },
-  "Oficina 8": { name: "Oficina 8", initials: "O8", tone: "blue" },
-};
+export const DEVELOPERS: Record<string, Person> = Object.fromEntries(
+  PLATFORM_DEVELOPERS.map((item) => [item.name, person(item)]),
+);
 
 const POST_DETAILS: Record<string, PostDetails> = {
   "coop-local": {
@@ -431,29 +494,9 @@ export const MY_POSTS: FeedPost[] = [
   },
 ];
 
-/** Desenvolvedor da plataforma pelo nome, com seguidores e se o usuário segue. */
+/** Desenvolvedor da plataforma pelo nome. */
 export function getDeveloper(name: string) {
-  const followed = FOLLOWING.find((developer) => developer.name === name);
-  if (followed) return { ...followed, following: true };
-  const suggested = SUGGESTED_DEVELOPERS.find(
-    (item) => item.developer.name === name,
-  );
-  if (!suggested) return undefined;
-  return {
-    ...suggested.developer,
-    href: `/developers/${slugify(name)}`,
-    followers: suggested.followers,
-    following: false,
-  };
-}
-
-function slugify(text: string) {
-  return text
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
+  return PLATFORM_DEVELOPERS.find((item) => item.name === name);
 }
 
 /** Página do jogo: o jogo, o desenvolvedor e as publicações sobre ele, das
