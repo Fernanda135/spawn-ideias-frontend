@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GameCover } from "@/components/game/game-cover";
 import { PageBackLink } from "@/components/layout/back-link";
+import { OwnMobileBars } from "@/components/layout/own-mobile-bars";
 import { MobilePageBar } from "@/components/layout/top-bar";
 import { CommentsSection } from "@/components/post/comments-section";
 import { GameReference, SuggestedGenre } from "@/components/post/post-parts";
@@ -36,10 +37,8 @@ export default async function PostPage({ params }: PageProps<"/posts/[id]">) {
   return (
     // No celular, esta página usa a própria barra do topo e o campo de
     // comentário no lugar da navegação inferior.
-    <div
-      data-own-mobile-top-bar
-      data-own-mobile-bottom-bar
-      className="mx-auto w-full max-w-6xl lg:p-6">
+    <div className="mx-auto w-full max-w-6xl lg:p-6">
+      <OwnMobileBars top bottom />
       <div className="sticky top-0 z-20 lg:hidden">
         <MobilePageBar title="Publicação" titleAs="p" backHref={ROUTES.home} />
       </div>

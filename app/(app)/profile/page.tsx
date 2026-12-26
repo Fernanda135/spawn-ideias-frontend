@@ -9,6 +9,7 @@ import {
 import type { Metadata } from "next";
 import Link from "next/link";
 import { logout } from "@/app/(auth)/actions";
+import { OwnMobileBars } from "@/components/layout/own-mobile-bars";
 import { MobilePageBar } from "@/components/layout/top-bar";
 import { Avatar } from "@/components/ui/avatar";
 import { buttonClasses } from "@/components/ui/button";
@@ -34,10 +35,8 @@ export default function ProfilePage() {
   ];
 
   return (
-    <div
-      data-own-mobile-top-bar
-      className="mx-auto flex w-full max-w-6xl flex-col gap-3 lg:gap-5 lg:p-6"
-    >
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 lg:gap-5 lg:p-6">
+      <OwnMobileBars top />
       <div className="sticky top-0 z-20 lg:hidden">
         <MobilePageBar
           title="Meu perfil"

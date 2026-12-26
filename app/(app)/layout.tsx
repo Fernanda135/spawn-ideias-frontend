@@ -7,8 +7,8 @@ import { CURRENT_USER, FOLLOWING } from "@/lib/mock-data";
 
 // Moldura das telas logadas: barra lateral e superior no desktop,
 // barra superior e navegação inferior no celular. No celular, uma página com
-// data-own-mobile-top-bar usa a própria barra do topo, e uma com
-// data-own-mobile-bottom-bar usa o próprio rodapé no lugar da navegação.
+// <OwnMobileBars top /> usa a própria barra do topo, e uma com
+// <OwnMobileBars bottom /> usa o próprio rodapé no lugar da navegação.
 export default function AppLayout({ children }: { children: ReactNode }) {
   return (
     <div className="group/app flex min-h-dvh">

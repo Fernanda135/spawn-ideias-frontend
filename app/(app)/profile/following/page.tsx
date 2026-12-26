@@ -2,6 +2,7 @@ import { Users } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageBackLink } from "@/components/layout/back-link";
+import { OwnMobileBars } from "@/components/layout/own-mobile-bars";
 import { MobilePageBar } from "@/components/layout/top-bar";
 import { FollowingList } from "@/components/profile/following-list";
 import { buttonClasses } from "@/components/ui/button";
@@ -15,7 +16,8 @@ export const metadata: Metadata = {
 
 export default function FollowingPage() {
   return (
-    <div data-own-mobile-top-bar className="mx-auto w-full max-w-6xl lg:p-6">
+    <div className="mx-auto w-full max-w-6xl lg:p-6">
+      <OwnMobileBars top />
       <div className="sticky top-0 z-20 lg:hidden">
         <MobilePageBar
           title="Desenvolvedores que você segue"
