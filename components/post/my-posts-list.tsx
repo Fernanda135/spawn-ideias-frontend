@@ -77,7 +77,8 @@ export function MyPostsList({ initialPosts }: { initialPosts: FeedPost[] }) {
 
   return (
     <>
-      <div className="flex flex-col gap-1 max-lg:px-4 max-lg:pt-4">
+      {/* No celular, o nome da tela já está na barra do topo. */}
+      <div className="flex flex-col gap-1 max-lg:sr-only">
         <h1 ref={headingRef} tabIndex={-1} className="type-large outline-none">
           Minhas publicações
         </h1>
@@ -124,6 +125,7 @@ export function MyPostsList({ initialPosts }: { initialPosts: FeedPost[] }) {
               value={sort}
               onChange={(value) => setSort(value as Sort)}
               required
+              className="max-lg:hidden"
             />
           </div>
 

@@ -8,6 +8,7 @@ type FilterSelectProps = {
   onChange: (value: string) => void;
   /** Sem a opção vazia (o rótulo): para ordenações, que sempre têm valor. */
   required?: boolean;
+  className?: string;
 };
 
 export function FilterSelect({
@@ -16,12 +17,13 @@ export function FilterSelect({
   value,
   onChange,
   required = false,
+  className = "",
 }: FilterSelectProps) {
   // Ordenação não é filtro: não ganha o destaque de "filtro ativo".
   const active = !required && value !== "";
   return (
     <span
-      className={`relative inline-flex ${active ? "text-brand-on-soft" : "text-text-secondary"}`}
+      className={`relative inline-flex ${active ? "text-brand-on-soft" : "text-text-secondary"} ${className}`}
     >
       <select
         aria-label={label}

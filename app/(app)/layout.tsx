@@ -5,8 +5,9 @@ import { MobileTopBar, TopBar } from "@/components/layout/top-bar";
 import { CURRENT_USER, FOLLOWING } from "@/lib/mock-data";
 
 // Moldura das telas logadas: barra lateral e superior no desktop,
-// barra superior e navegação inferior no celular. Uma página com
-// data-own-mobile-bars troca as duas barras do celular pelas próprias.
+// barra superior e navegação inferior no celular. No celular, uma página com
+// data-own-mobile-top-bar usa a própria barra do topo, e uma com
+// data-own-mobile-bottom-bar usa o próprio rodapé no lugar da navegação.
 export default function AppLayout({ children }: { children: ReactNode }) {
   return (
     <div className="group/app flex min-h-dvh">
@@ -15,7 +16,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
       </div>
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="sticky top-0 z-20">
-          <div className="group-has-data-own-mobile-bars/app:hidden lg:hidden">
+          <div className="group-has-data-own-mobile-top-bar/app:hidden lg:hidden">
             <MobileTopBar />
           </div>
           <div className="max-lg:hidden">
@@ -26,7 +27,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
         <main tabIndex={-1} className="flex-1 outline-none">
           {children}
         </main>
-        <div className="sticky bottom-0 z-20 group-has-data-own-mobile-bars/app:hidden lg:hidden">
+        <div className="sticky bottom-0 z-20 group-has-data-own-mobile-bottom-bar/app:hidden lg:hidden">
           <BottomNavigation role={CURRENT_USER.role} />
         </div>
       </div>

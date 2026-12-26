@@ -34,9 +34,12 @@ export default async function PostPage({ params }: PageProps<"/posts/[id]">) {
   const developer = game?.developer ? DEVELOPERS[game.developer] : undefined;
 
   return (
-    // data-own-mobile-bars: no celular, esta página usa a própria barra do
-    // topo e o campo de comentário no lugar da navegação inferior.
-    <div data-own-mobile-bars className="mx-auto w-full max-w-6xl lg:p-6">
+    // No celular, esta página usa a própria barra do topo e o campo de
+    // comentário no lugar da navegação inferior.
+    <div
+      data-own-mobile-top-bar
+      data-own-mobile-bottom-bar
+      className="mx-auto w-full max-w-6xl lg:p-6">
       <div className="sticky top-0 z-20 lg:hidden">
         <MobilePageBar title="Publicação" titleAs="p" backHref={ROUTES.home} />
       </div>

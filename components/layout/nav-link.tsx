@@ -6,13 +6,22 @@ import { Suspense } from "react";
 import type { ReactNode } from "react";
 import { SIDEBAR_ITEM_CLASSES } from "./sidebar-item-classes";
 
-export type NavLinkProps = { href: string; label: string; icon: ReactNode };
+export type NavLinkProps = {
+  href: string;
+  label: string;
+  icon: ReactNode;
+  /** Outras seções que contam como esta, como Minhas publicações no Perfil. */
+  alsoActiveOn?: string[];
+};
 
 type LinkViewProps = NavLinkProps & { active: boolean };
 
-function useIsActive(href: string) {
+function useIsActive(href: string, alsoActiveOn: string[] = []) {
   const pathname = usePathname();
-  return pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
+  return [href, ...alsoActiveOn].some(
+    (path) =>
+      pathname === path || (path !== "/" && pathname.startsWith(`${path}/`)),
+  );
 }
 
 function SidebarLinkView({ href, label, icon, active }: LinkViewProps) {
@@ -46,11 +55,21 @@ function BottomNavLinkView({ href, label, icon, active }: LinkViewProps) {
 }
 
 function ActiveSidebarLink(props: NavLinkProps) {
-  return <SidebarLinkView {...props} active={useIsActive(props.href)} />;
+  return (
+    <SidebarLinkView
+      {...props}
+      active={useIsActive(props.href, props.alsoActiveOn)}
+    />
+  );
 }
 
 function ActiveBottomNavLink(props: NavLinkProps) {
-  return <BottomNavLinkView {...props} active={useIsActive(props.href)} />;
+  return (
+    <BottomNavLinkView
+      {...props}
+      active={useIsActive(props.href, props.alsoActiveOn)}
+    />
+  );
 }
 
 // Em rotas com parâmetro dinâmico (como /posts/[id]) o caminho só é conhecido
