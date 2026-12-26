@@ -25,19 +25,57 @@ type PostDetails = {
   authorStats?: { posts: number; likes: number };
 };
 
-export type CurrentUser = Person & { role: UserRole };
+export type CurrentUser = Person & {
+  role: UserRole;
+  email: string;
+  /** Mês em que criou a conta, como "mar. 2024". */
+  memberSince: string;
+  passwordChanged: string;
+  stats: { posts: number; likes: number; comments: number };
+};
 
 export const CURRENT_USER: CurrentUser = {
   name: "Marina Alves",
   initials: "MA",
   tone: "lavender",
   role: "player",
+  email: "marina@email.example",
+  memberSince: "mar. 2024",
+  passwordChanged: "há 3 meses",
+  stats: { posts: 27, likes: 3410, comments: 184 },
 };
 
-export const FOLLOWING = [
-  { name: "Lumen Studio", initials: "LS", href: "/developers/lumen-studio" },
-  { name: "Vela Jogos", initials: "VJ", href: "/developers/vela-jogos" },
-  { name: "Oficina 8", initials: "O8", href: "/developers/oficina-8" },
+export type FollowedDeveloper = Person & {
+  href: string;
+  followers: number;
+  games: number;
+};
+
+export const FOLLOWING: FollowedDeveloper[] = [
+  {
+    name: "Lumen Studio",
+    initials: "LS",
+    tone: "mint",
+    href: "/developers/lumen-studio",
+    followers: 1284,
+    games: 2,
+  },
+  {
+    name: "Vela Jogos",
+    initials: "VJ",
+    tone: "apricot",
+    href: "/developers/vela-jogos",
+    followers: 642,
+    games: 1,
+  },
+  {
+    name: "Oficina 8",
+    initials: "O8",
+    tone: "blue",
+    href: "/developers/oficina-8",
+    followers: 310,
+    games: 1,
+  },
 ];
 
 /** Imagem do Lorem Picsum: a mesma semente sempre devolve a mesma foto. */
@@ -179,8 +217,8 @@ export const SUGGESTED_DEVELOPERS: { developer: Person; followers: number }[] = 
 /** Desenvolvedores da plataforma, pelo nome, para avatar e destaque. */
 export const DEVELOPERS: Record<string, Person> = {
   "Lumen Studio": { name: "Lumen Studio", initials: "LS", tone: "mint" },
-  "Vela Jogos": { name: "Vela Jogos", initials: "VJ", tone: "sky" },
-  "Oficina 8": { name: "Oficina 8", initials: "O8", tone: "sand" },
+  "Vela Jogos": { name: "Vela Jogos", initials: "VJ", tone: "apricot" },
+  "Oficina 8": { name: "Oficina 8", initials: "O8", tone: "blue" },
 };
 
 const POST_DETAILS: Record<string, PostDetails> = {
