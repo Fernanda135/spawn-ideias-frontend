@@ -12,5 +12,6 @@ export const ROUTES = {
   myComments: "/profile/comments",
 } as const;
 
+export const gameHref = (id: string) => `/games/${id}`;
 export const postHref = (id: string) => `/posts/${id}`;
 export const editPostHref = (id: string) => `/my-posts/${id}/edit`;

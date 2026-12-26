@@ -126,8 +126,39 @@ const FORJA: Game = {
   coverUrl: cover("pequena-forja"),
 };
 
+const NEON: Game = {
+  id: "rua-de-neon",
+  name: "Rua de Neon",
+  genre: "Corrida",
+  developer: "Brasa Games",
+  coverUrl: cover("rua-de-neon"),
+};
+const ARENA: Game = {
+  id: "arena-pixel",
+  name: "Arena Pixel",
+  genre: "Luta",
+  developer: "Casa Ruído",
+  coverUrl: cover("arena-pixel"),
+};
+// Jogo externo.
+const MARE: Game = {
+  id: "mare-alta",
+  name: "Maré Alta",
+  genre: "Estratégia",
+  coverUrl: cover("mare-alta"),
+};
+
 /** Jogos que podem ser escolhidos numa publicação. */
-export const PLATFORM_GAMES: Game[] = [TORRE, ECOS, BLOCO, SINAL, FORJA];
+export const PLATFORM_GAMES: Game[] = [
+  TORRE,
+  ECOS,
+  BLOCO,
+  SINAL,
+  FORJA,
+  NEON,
+  ARENA,
+  MARE,
+];
 
 const BASE_POSTS: Omit<FeedPost, "baseId">[] = [
   {
@@ -196,12 +227,21 @@ export const FEED_POSTS: FeedPost[] = Array.from({ length: FEED_SIZE }, (_, i) =
   return { ...post, id: `${post.id}-${i + 1}`, baseId: post.id };
 });
 
-export const TOP_GAMES = [
+export type GameWithPosts = Game & { posts: number };
+
+/** Jogos da página Jogos, dos mais comentados para os menos. */
+export const GAMES: GameWithPosts[] = [
   { ...TORRE, posts: 312 },
   { ...ECOS, posts: 208 },
   { ...BLOCO, posts: 177 },
   { ...SINAL, posts: 96 },
+  { ...NEON, posts: 61 },
+  { ...ARENA, posts: 43 },
+  { ...MARE, posts: 27 },
+  { ...FORJA, posts: 24 },
 ];
+
+export const TOP_GAMES = GAMES.slice(0, 4);
 
 export const SUGGESTED_DEVELOPERS: { developer: Person; followers: number }[] = [
   {
