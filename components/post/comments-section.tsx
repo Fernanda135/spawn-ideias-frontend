@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Tabs } from "@/components/ui/tabs";
 import { formatCount, formatTimeAgo } from "@/lib/format";
 import type { PostComment } from "@/lib/mock-data";
+import { COMMENTS_ANCHOR } from "@/lib/routes";
 import type { Person } from "@/lib/types";
 import { Comment } from "./comment";
 
@@ -65,8 +66,10 @@ export function CommentsSection({
 
   return (
     <section
+      id={COMMENTS_ANCHOR}
       aria-labelledby="comments-title"
-      className={`flex flex-col gap-4 p-4 max-lg:pb-24 lg:p-6 ${className}`}
+      // Ao abrir pelo link #comentarios, não fica atrás da barra fixa do topo.
+      className={`flex scroll-mt-20 flex-col gap-4 p-4 max-lg:pb-24 lg:p-6 ${className}`}
     >
       <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
         <h2 id="comments-title" className="type-medium">
