@@ -229,8 +229,37 @@ const POST_DETAILS: Record<string, PostDetails> = {
   },
 };
 
+/** Publicações de quem está logado, mais recentes primeiro. */
+export const MY_POSTS: FeedPost[] = [
+  FEED_POSTS[0],
+  {
+    id: "gravidade-musical",
+    baseId: "gravidade-musical",
+    author: CURRENT_USER,
+    timeLabel: "há 2 semanas",
+    category: "idea",
+    title: "Plataforma 2D em que a gravidade muda com a música",
+    body: "Cada fase segue uma faixa; nos refrões a gravidade inverte.",
+    suggestedGenre: "Plataforma",
+    likes: 188,
+    comments: 12,
+  },
+  {
+    id: "legendas-tela-cheia",
+    baseId: "legendas-tela-cheia",
+    author: CURRENT_USER,
+    timeLabel: "há 1 mês",
+    category: "complaint",
+    title: "Legendas somem quando o jogo está em tela cheia",
+    body: "Acontece no capítulo 2 em monitores ultrawide.",
+    game: ECOS,
+    likes: 96,
+    comments: 9,
+  },
+];
+
 export function getPost(id: string) {
-  const post = FEED_POSTS.find((item) => item.id === id);
+  const post = [...FEED_POSTS, ...MY_POSTS].find((item) => item.id === id);
   if (!post) return undefined;
   const details = POST_DETAILS[post.baseId];
   if (!details) {

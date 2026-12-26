@@ -6,6 +6,8 @@ type FilterSelectProps = {
   options: SelectOption[];
   value: string;
   onChange: (value: string) => void;
+  /** Sem a opção vazia (o rótulo): para ordenações, que sempre têm valor. */
+  required?: boolean;
 };
 
 export function FilterSelect({
@@ -13,8 +15,10 @@ export function FilterSelect({
   options,
   value,
   onChange,
+  required = false,
 }: FilterSelectProps) {
-  const active = value !== "";
+  // Ordenação não é filtro: não ganha o destaque de "filtro ativo".
+  const active = !required && value !== "";
   return (
     <span
       className={`relative inline-flex ${active ? "text-brand-on-soft" : "text-text-secondary"}`}
@@ -25,7 +29,7 @@ export function FilterSelect({
         onChange={(event) => onChange(event.target.value)}
         className={`type-meta field-sizing-content min-h-8.5 cursor-pointer appearance-none rounded-[10px] border pr-8 pl-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary ${active ? "border-transparent bg-brand-soft" : "border-border-strong bg-surface-default"}`}
       >
-        <option value="">{label}</option>
+        {!required && <option value="">{label}</option>}
         {options.map((option) => (
           <option key={option.value} value={option.value}>
             {option.label}

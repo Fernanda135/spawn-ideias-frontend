@@ -10,3 +10,4 @@ export const ROUTES = {
 } as const;
 
 export const postHref = (id: string) => `/posts/${id}`;
+export const editPostHref = (id: string) => `/my-posts/${id}/edit`;
