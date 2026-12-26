@@ -4,17 +4,24 @@ import { GameCover } from "./game-cover";
 import { formatCount } from "@/lib/format";
 import type { Game } from "@/lib/types";
 
-type GameCardProps = { game: Game; posts: number; href: string };
+type GameCardProps = {
+  game: Game;
+  posts: number;
+  href: string;
+  /** Largura em que a capa aparece, para o next/image escolher o tamanho. */
+  sizes?: string;
+};
 
-export function GameCard({ game, posts, href }: GameCardProps) {
+/** Ocupa toda a largura disponível: quem usa define a largura (grade ou coluna). */
+export function GameCard({ game, posts, href, sizes = "240px" }: GameCardProps) {
   return (
     <Link
       href={href}
-      className="group flex w-full max-w-60 flex-col rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary"
+      className="group flex w-full flex-col rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary"
     >
       <GameCover
         src={game.coverUrl}
-        sizes="240px"
+        sizes={sizes}
         className="mb-2.5 aspect-3/4 w-full rounded-xl"
       />
       <span className="type-label group-hover:underline">{game.name}</span>

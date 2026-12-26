@@ -29,6 +29,8 @@ type PostCardProps = {
   post: Post;
   /** Página da publicação; o título vira link para ela. */
   href?: string;
+  /** false na página do jogo, onde o jogo já está no topo. */
+  showGame?: boolean;
   onEdit?: () => void;
   onDelete?: () => void;
 };
@@ -36,6 +38,7 @@ type PostCardProps = {
 export function PostCard({
   post,
   href,
+  showGame = true,
   onEdit,
   onDelete,
 }: PostCardProps) {
@@ -82,7 +85,7 @@ export function PostCard({
           </div>
         </div>
 
-        {post.game && <GameReference game={post.game} />}
+        {showGame && post.game && <GameReference game={post.game} />}
         {post.suggestedGenre && <SuggestedGenre genre={post.suggestedGenre} />}
 
         <footer className="flex items-center gap-2.5 @xl:gap-5">

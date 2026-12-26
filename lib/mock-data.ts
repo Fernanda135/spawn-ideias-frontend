@@ -1,6 +1,7 @@
 // Dados de exemplo enquanto não há API. Com o backend pronto, troque cada
 // constante pela chamada correspondente.
 import type { Post } from "@/components/post/post-card";
+import { developerHref } from "./routes";
 import type { Game, Person, UserRole } from "./types";
 
 export type FeedPost = Post & {
@@ -51,32 +52,6 @@ export type FollowedDeveloper = Person & {
   games: number;
 };
 
-export const FOLLOWING: FollowedDeveloper[] = [
-  {
-    name: "Lumen Studio",
-    initials: "LS",
-    tone: "mint",
-    href: "/developers/lumen-studio",
-    followers: 1284,
-    games: 2,
-  },
-  {
-    name: "Vela Jogos",
-    initials: "VJ",
-    tone: "apricot",
-    href: "/developers/vela-jogos",
-    followers: 642,
-    games: 1,
-  },
-  {
-    name: "Oficina 8",
-    initials: "O8",
-    tone: "blue",
-    href: "/developers/oficina-8",
-    followers: 310,
-    games: 1,
-  },
-];
 
 /** Imagem do Lorem Picsum: a mesma semente sempre devolve a mesma foto. */
 export function picsum(seed: string, width: number, height: number) {
@@ -92,6 +67,7 @@ const TORRE: Game = {
   genre: "Roguelike",
   developer: "Lumen Studio",
   coverUrl: cover("torre-sem-fim"),
+  site: "torresemfim.example",
   description:
     "Roguelike de escalada em que cada andar é gerado na hora. Morreu, recomeça do térreo com o que aprendeu.",
 };
@@ -124,10 +100,42 @@ const FORJA: Game = {
   genre: "Simulação",
   developer: "Lumen Studio",
   coverUrl: cover("pequena-forja"),
+  description: "Simulador aconchegante de ferraria em uma vila pequena.",
+};
+
+const NEON: Game = {
+  id: "rua-de-neon",
+  name: "Rua de Neon",
+  genre: "Corrida",
+  developer: "Brasa Games",
+  coverUrl: cover("rua-de-neon"),
+};
+const ARENA: Game = {
+  id: "arena-pixel",
+  name: "Arena Pixel",
+  genre: "Luta",
+  developer: "Casa Ruído",
+  coverUrl: cover("arena-pixel"),
+};
+// Jogo externo.
+const MARE: Game = {
+  id: "mare-alta",
+  name: "Maré Alta",
+  genre: "Estratégia",
+  coverUrl: cover("mare-alta"),
 };
 
 /** Jogos que podem ser escolhidos numa publicação. */
-export const PLATFORM_GAMES: Game[] = [TORRE, ECOS, BLOCO, SINAL, FORJA];
+export const PLATFORM_GAMES: Game[] = [
+  TORRE,
+  ECOS,
+  BLOCO,
+  SINAL,
+  FORJA,
+  NEON,
+  ARENA,
+  MARE,
+];
 
 const BASE_POSTS: Omit<FeedPost, "baseId">[] = [
   {
@@ -189,6 +197,91 @@ const BASE_POSTS: Omit<FeedPost, "baseId">[] = [
   },
 ];
 
+// Publicações que aparecem só na página do jogo (o feed usa as de base).
+const GAME_ONLY_BASE: Omit<FeedPost, "baseId">[] = [
+  {
+    id: "chefe-andar-12",
+    author: { name: "João Pedro", initials: "JP", tone: "mint" },
+    timeLabel: "há 3 h",
+    category: "complaint",
+    title: "Chefe do andar 12 trava a partida se morrer durante a fase 2",
+    body: "A tela congela com a música tocando. Só fechando o jogo pelo gerenciador de tarefas.",
+    game: TORRE,
+    likes: 211,
+    comments: 22,
+  },
+  {
+    id: "mapa-andares",
+    author: { name: "Bia Lopes", initials: "BL", tone: "peach" },
+    timeLabel: "há 2 dias",
+    category: "update",
+    title: "Mapa dos andares já visitados na run atual",
+    body: "Depois do andar 20 fica difícil lembrar onde ficou a loja. Um mapa simples, só com as salas vistas, já ajudaria.",
+    game: TORRE,
+    likes: 534,
+    comments: 61,
+  },
+  {
+    id: "farol-diario",
+    author: { name: "Nina Prado", initials: "NP", tone: "sky" },
+    timeLabel: "há 6 h",
+    category: "update",
+    title: "Diário com as pistas que o farol já mostrou",
+    body: "As luzes do farol somem rápido. Um diário com as pistas já vistas evitaria voltar ao mesmo ponto da praia.",
+    game: ECOS,
+    likes: 189,
+    comments: 17,
+  },
+  {
+    id: "forja-fila",
+    author: { name: "Caio Mendes", initials: "CM", tone: "sand" },
+    timeLabel: "há 1 dia",
+    category: "update",
+    title: "Fila de encomendas na bigorna",
+    body: "Hoje dá para forjar uma peça por vez. Uma fila de encomendas deixaria a gente cuidar da loja enquanto a forja trabalha.",
+    game: FORJA,
+    likes: 88,
+    comments: 9,
+  },
+  {
+    id: "neon-chuva",
+    author: { name: "Davi Rocha", initials: "DR", tone: "coral" },
+    timeLabel: "há 8 h",
+    category: "complaint",
+    title: "Na pista com chuva o carro some atrás do reflexo",
+    body: "Com o efeito de chuva ligado, o reflexo do neon cobre o carro na curva da ponte.",
+    game: NEON,
+    likes: 64,
+    comments: 12,
+  },
+  {
+    id: "arena-treino",
+    author: { name: "Lia Moraes", initials: "LM", tone: "mint" },
+    timeLabel: "há 3 dias",
+    category: "update",
+    title: "Modo treino com os golpes na tela",
+    body: "Quem está começando não sabe os comandos dos especiais. Um treino que mostra o golpe na tela ajudaria muito.",
+    game: ARENA,
+    likes: 120,
+    comments: 14,
+  },
+  {
+    id: "mare-tutorial",
+    author: { name: "Kauê Ramos", initials: "KR", tone: "sand" },
+    timeLabel: "há 4 dias",
+    category: "update",
+    title: "Tutorial das marés no primeiro mapa",
+    body: "Perdi três partidas até entender que a maré muda a cada cinco turnos. Um aviso no primeiro mapa resolveria.",
+    game: MARE,
+    likes: 41,
+    comments: 6,
+  },
+];
+const GAME_ONLY_POSTS: FeedPost[] = GAME_ONLY_BASE.map((post) => ({
+  ...post,
+  baseId: post.id,
+}));
+
 // Repete as publicações de base até 15, para o feed ter o que rolar.
 const FEED_SIZE = 15;
 export const FEED_POSTS: FeedPost[] = Array.from({ length: FEED_SIZE }, (_, i) => {
@@ -196,30 +289,137 @@ export const FEED_POSTS: FeedPost[] = Array.from({ length: FEED_SIZE }, (_, i) =
   return { ...post, id: `${post.id}-${i + 1}`, baseId: post.id };
 });
 
-export const TOP_GAMES = [
-  { ...TORRE, posts: 312 },
-  { ...ECOS, posts: 208 },
-  { ...BLOCO, posts: 177 },
-  { ...SINAL, posts: 96 },
+export type GameWithPosts = Game & {
+  posts: number;
+  /** Há quantos dias o jogo entrou na plataforma, para a aba Recentes. */
+  addedDaysAgo: number;
+  /** Quantas das publicações são sugestões de atualização; o resto são
+   * reclamações (ideias de jogo novo não têm jogo). */
+  updates: number;
+  /** Curtidas somadas das publicações sobre o jogo. */
+  likes: number;
+};
+
+/** Jogos da página Jogos, dos mais comentados para os menos. */
+export const GAMES: GameWithPosts[] = [
+  { ...TORRE, posts: 312, addedDaysAgo: 420, updates: 204, likes: 2890 },
+  { ...ECOS, posts: 208, addedDaysAgo: 300, updates: 120, likes: 1740 },
+  { ...BLOCO, posts: 177, addedDaysAgo: 150, updates: 131, likes: 1205 },
+  { ...SINAL, posts: 96, addedDaysAgo: 40, updates: 38, likes: 610 },
+  { ...NEON, posts: 61, addedDaysAgo: 12, updates: 35, likes: 402 },
+  { ...ARENA, posts: 43, addedDaysAgo: 90, updates: 29, likes: 288 },
+  { ...MARE, posts: 27, addedDaysAgo: 3, updates: 15, likes: 140 },
+  { ...FORJA, posts: 24, addedDaysAgo: 7, updates: 18, likes: 171 },
 ];
 
-export const SUGGESTED_DEVELOPERS: { developer: Person; followers: number }[] = [
-  {
-    developer: { name: "Brasa Games", initials: "BG", tone: "apricot" },
+export const TOP_GAMES = GAMES.slice(0, 4);
+
+export type Developer = Person & {
+  /** Usado no endereço: /developers/<id>. */
+  id: string;
+  href: string;
+  bio: string;
+  followers: number;
+  /** Quantos jogos tem cadastrados na plataforma. */
+  games: number;
+  /** Site, sem "https://". */
+  site?: string;
+  /** Há quantos dias entrou na plataforma, para a aba Novos. */
+  joinedDaysAgo: number;
+  /** Se o usuário segue. */
+  following: boolean;
+};
+
+const developer = (
+  data: Omit<Developer, "href" | "games">,
+): Developer => ({
+  ...data,
+  href: developerHref(data.id),
+  games: GAMES.filter((game) => game.developer === data.name).length,
+});
+
+/** Desenvolvedores da plataforma, dos mais seguidos para os menos. */
+export const PLATFORM_DEVELOPERS: Developer[] = [
+  developer({
+    id: "lumen-studio",
+    name: "Lumen Studio",
+    initials: "LS",
+    tone: "mint",
+    bio: "Estúdio independente de Recife. Fazemos roguelikes para jogar no sofá.",
+    followers: 1284,
+    site: "lumenstudio.example",
+    joinedDaysAgo: 500,
+    following: true,
+  }),
+  developer({
+    id: "vela-jogos",
+    name: "Vela Jogos",
+    initials: "VJ",
+    tone: "apricot",
+    bio: "Aventuras curtas com quebra-cabeças de luz.",
+    followers: 642,
+    joinedDaysAgo: 320,
+    following: true,
+  }),
+  developer({
+    id: "brasa-games",
+    name: "Brasa Games",
+    initials: "BG",
+    tone: "peach",
+    bio: "Corridas arcade cheias de neon.",
     followers: 418,
-  },
-  {
-    developer: { name: "Casa Ruído", initials: "CR", tone: "gray" },
+    joinedDaysAgo: 20,
+    following: false,
+  }),
+  developer({
+    id: "oficina-8",
+    name: "Oficina 8",
+    initials: "O8",
+    tone: "blue",
+    bio: "Ferramentas e jogos de construção.",
+    followers: 310,
+    joinedDaysAgo: 200,
+    following: true,
+  }),
+  developer({
+    id: "casa-ruido",
+    name: "Casa Ruído",
+    initials: "CR",
+    tone: "gray",
+    bio: "Jogos de luta em pixel art.",
     followers: 205,
-  },
+    joinedDaysAgo: 95,
+    following: false,
+  }),
 ];
+
+const person = ({ name, initials, tone }: Developer): Person => ({
+  name,
+  initials,
+  tone,
+});
+
+/** Desenvolvedores que o usuário segue (barra lateral, perfil). */
+export const FOLLOWING: FollowedDeveloper[] = PLATFORM_DEVELOPERS.filter(
+  (item) => item.following,
+).map((item) => ({
+  ...person(item),
+  href: item.href,
+  followers: item.followers,
+  games: item.games,
+}));
+
+/** Sugestões de quem seguir, na home. */
+export const SUGGESTED_DEVELOPERS: { developer: Person; followers: number }[] =
+  PLATFORM_DEVELOPERS.filter((item) => !item.following).map((item) => ({
+    developer: person(item),
+    followers: item.followers,
+  }));
 
 /** Desenvolvedores da plataforma, pelo nome, para avatar e destaque. */
-export const DEVELOPERS: Record<string, Person> = {
-  "Lumen Studio": { name: "Lumen Studio", initials: "LS", tone: "mint" },
-  "Vela Jogos": { name: "Vela Jogos", initials: "VJ", tone: "apricot" },
-  "Oficina 8": { name: "Oficina 8", initials: "O8", tone: "blue" },
-};
+export const DEVELOPERS: Record<string, Person> = Object.fromEntries(
+  PLATFORM_DEVELOPERS.map((item) => [item.name, person(item)]),
+);
 
 const POST_DETAILS: Record<string, PostDetails> = {
   "coop-local": {
@@ -296,8 +496,60 @@ export const MY_POSTS: FeedPost[] = [
   },
 ];
 
+/** Desenvolvedor da plataforma pelo nome. */
+export function getDeveloper(name: string) {
+  return PLATFORM_DEVELOPERS.find((item) => item.name === name);
+}
+
+/** Publicações sobre os jogos que passam no filtro, das mais recentes para as
+ * mais antigas: uma de cada publicação de base do feed, mais as que só
+ * aparecem nas páginas de jogo e de desenvolvedor. */
+function postsAboutGames(matches: (game: Game) => boolean) {
+  const feedPosts = FEED_POSTS.slice(0, BASE_POSTS.length);
+  return [...feedPosts, ...GAME_ONLY_POSTS]
+    .filter((post) => post.game && matches(post.game))
+    .sort((a, b) => RECENCY.indexOf(a.timeLabel) - RECENCY.indexOf(b.timeLabel));
+}
+
+/** Página do jogo: o jogo, o desenvolvedor e as publicações sobre ele. */
+export function getGame(id: string) {
+  const game = GAMES.find((item) => item.id === id);
+  if (!game) return undefined;
+  return {
+    game,
+    developer: game.developer ? getDeveloper(game.developer) : undefined,
+    posts: postsAboutGames((item) => item.id === id),
+  };
+}
+
+/** Página do desenvolvedor: ele, os jogos dele e as publicações sobre eles. */
+export function getDeveloperPage(id: string) {
+  const developer = PLATFORM_DEVELOPERS.find((item) => item.id === id);
+  if (!developer) return undefined;
+  return {
+    developer,
+    games: GAMES.filter((game) => game.developer === developer.name),
+    posts: postsAboutGames((game) => game.developer === developer.name),
+  };
+}
+
+// Ordem dos rótulos de tempo dos exemplos, do mais novo para o mais antigo.
+const RECENCY = [
+  "há 2 h",
+  "há 3 h",
+  "há 5 h",
+  "há 6 h",
+  "há 8 h",
+  "há 1 dia",
+  "há 2 dias",
+  "há 3 dias",
+  "há 4 dias",
+];
+
 export function getPost(id: string) {
-  const post = [...FEED_POSTS, ...MY_POSTS].find((item) => item.id === id);
+  const post = [...FEED_POSTS, ...MY_POSTS, ...GAME_ONLY_POSTS].find(
+    (item) => item.id === id,
+  );
   if (!post) return undefined;
   const details = POST_DETAILS[post.baseId];
   if (!details) {
