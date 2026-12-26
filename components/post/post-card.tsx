@@ -3,6 +3,7 @@
 import { MessageSquare, Pencil, Trash2 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { Avatar } from "@/components/ui/avatar";
 import { LikeButton } from "@/components/ui/like-button";
 import { CategoryTag } from "@/components/ui/tag";
@@ -26,12 +27,15 @@ export type Post = {
 
 type PostCardProps = {
   post: Post;
+  /** Página da publicação; o título vira link para ela. */
+  href?: string;
   onEdit?: () => void;
   onDelete?: () => void;
 };
 
 export function PostCard({
   post,
+  href,
   onEdit,
   onDelete,
 }: PostCardProps) {
@@ -62,7 +66,18 @@ export function PostCard({
             </div>
           )}
           <div className="flex min-w-0 flex-col gap-2">
-            <h3 className="type-title font-sans">{post.title}</h3>
+            <h3 className="type-title font-sans">
+              {href ? (
+                <Link
+                  href={href}
+                  className="rounded-sm hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary"
+                >
+                  {post.title}
+                </Link>
+              ) : (
+                post.title
+              )}
+            </h3>
             <p className="line-clamp-2 text-text-secondary">{post.body}</p>
           </div>
         </div>

@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Tag } from "@/components/ui/tag";
+import { GameCover } from "./game-cover";
 import { formatCount } from "@/lib/format";
 import type { Game } from "@/lib/types";
 
@@ -12,18 +12,14 @@ export function GameCard({ game, posts, href }: GameCardProps) {
       href={href}
       className="group flex w-full max-w-60 flex-col rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary"
     >
-      <span className="relative mb-2.5 block aspect-3/4 overflow-hidden rounded-xl">
-        <Image
-          src={game.coverUrl}
-          alt=""
-          fill
-          sizes="240px"
-          className="object-cover"
-        />
-      </span>
+      <GameCover
+        src={game.coverUrl}
+        sizes="240px"
+        className="mb-2.5 aspect-3/4 w-full rounded-xl"
+      />
       <span className="type-label group-hover:underline">{game.name}</span>
       <span className="type-meta mt-0.5 text-text-secondary">
-        {game.developer}
+        {game.developer ?? "Jogo externo"}
       </span>
       <span className="mt-1 flex flex-wrap items-center gap-2">
         <Tag>{game.genre}</Tag>

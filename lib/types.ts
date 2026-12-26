@@ -21,11 +21,30 @@ export type Person = {
 };
 
 export type Game = {
+  id: string;
   name: string;
   genre: string;
-  developer: string;
-  coverUrl: string;
+  /** Sem desenvolvedor, é um jogo externo: adicionado por um jogador. */
+  developer?: string;
+  coverUrl?: string;
+  description?: string;
 };
+
+export const GENRES = [
+  "Ação",
+  "Aventura",
+  "Corrida",
+  "Esporte",
+  "Estratégia",
+  "Luta",
+  "Plataforma",
+  "Puzzle",
+  "Roguelike",
+  "RPG",
+  "Sandbox",
+  "Simulação",
+  "Terror",
+];
 
 export const CATEGORY_LABELS: Record<Category, string> = {
   idea: "Ideia de jogo novo",

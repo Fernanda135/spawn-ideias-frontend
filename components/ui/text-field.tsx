@@ -10,12 +10,13 @@ type NativeProps<T extends "input" | "textarea"> = Omit<
 export function TextField({
   label,
   optional,
+  note,
   hint,
   error,
   ...props
 }: FieldProps & NativeProps<"input">) {
   return (
-    <Field label={label} optional={optional} hint={hint} error={error}>
+    <Field label={label} optional={optional} note={note} hint={hint} error={error}>
       {(control) => <input {...props} {...control} />}
     </Field>
   );
@@ -24,13 +25,14 @@ export function TextField({
 export function TextAreaField({
   label,
   optional,
+  note,
   hint,
   error,
   rows = 4,
   ...props
 }: FieldProps & NativeProps<"textarea">) {
   return (
-    <Field label={label} optional={optional} hint={hint} error={error}>
+    <Field label={label} optional={optional} note={note} hint={hint} error={error}>
       {({ className, ...control }) => (
         <textarea
           {...props}

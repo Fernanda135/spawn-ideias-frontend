@@ -9,6 +9,7 @@ import { EmptyState } from "@/components/ui/cards";
 import { FilterSelect } from "@/components/ui/filter-select";
 import { Tabs } from "@/components/ui/tabs";
 import type { FeedPost } from "@/lib/mock-data";
+import { postHref } from "@/lib/routes";
 import { CATEGORY_LABELS } from "@/lib/types";
 
 type FeedTab = "recent" | "popular" | "following";
@@ -128,7 +129,7 @@ export function Feed({ posts, followedDevelopers }: FeedProps) {
                   tabIndex={receivesFocus ? -1 : undefined}
                   className="outline-none"
                 >
-                  <PostCard post={post} />
+                  <PostCard post={post} href={postHref(post.id)} />
                 </li>
               );
             })}

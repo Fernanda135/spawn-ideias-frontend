@@ -35,7 +35,13 @@ export function BottomNavigation({ role }: { role: UserRole }) {
       ) : (
         <BottomNavLink href={ROUTES.developers} label="Devs" icon={<Users aria-hidden />} />
       )}
-      <BottomNavLink href={ROUTES.profile} label="Perfil" icon={<User aria-hidden />} />
+      {/* No celular, Minhas publicações fica dentro do Perfil. */}
+      <BottomNavLink
+        href={ROUTES.profile}
+        label="Perfil"
+        icon={<User aria-hidden />}
+        alsoActiveOn={[ROUTES.myPosts]}
+      />
     </nav>
   );
 }

@@ -31,6 +31,7 @@ import { ROUTES } from "@/lib/routes";
 import type { Game, Person } from "@/lib/types";
 
 const GAME: Game = {
+  id: "torre-sem-fim",
   name: "Torre Sem Fim",
   genre: "Roguelike",
   developer: "Lumen Studio",

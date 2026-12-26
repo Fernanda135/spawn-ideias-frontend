@@ -1,20 +1,15 @@
-import Image from "next/image";
+import { GameCover } from "@/components/game/game-cover";
+import { formatGameByline } from "@/lib/format";
 import type { Game } from "@/lib/types";
 
 export function GameReference({ game }: { game: Game }) {
   return (
     <div className="flex items-center gap-3 rounded-[10px] bg-surface-subtle p-2">
-      <Image
-        src={game.coverUrl}
-        alt=""
-        width={44}
-        height={44}
-        className="size-11 rounded-md object-cover"
-      />
+      <GameCover src={game.coverUrl} sizes="44px" className="size-11 rounded-md" />
       <div className="min-w-0">
         <p className="type-label truncate">{game.name}</p>
         <p className="type-caption truncate text-text-tertiary">
-          {game.genre}, por {game.developer}
+          {formatGameByline(game)}
         </p>
       </div>
     </div>
