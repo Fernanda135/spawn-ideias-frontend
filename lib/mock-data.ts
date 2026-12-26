@@ -35,7 +35,8 @@ export type CurrentUser = Person & {
   stats: { posts: number; likes: number; comments: number };
 };
 
-export const CURRENT_USER: CurrentUser = {
+/** Jogadora de exemplo: autora das publicações e comentários de exemplo. */
+const MARINA: CurrentUser = {
   name: "Marina Alves",
   initials: "MA",
   tone: "lavender",
@@ -45,6 +46,26 @@ export const CURRENT_USER: CurrentUser = {
   passwordChanged: "há 3 meses",
   stats: { posts: 27, likes: 3410, comments: 184 },
 };
+
+/** Desenvolvedor de exemplo: o estúdio Lumen Studio. */
+const LUMEN_STUDIO_USER: CurrentUser = {
+  name: "Lumen Studio",
+  initials: "LS",
+  tone: "mint",
+  role: "developer",
+  email: "contato@lumenstudio.example",
+  memberSince: "ago. 2023",
+  passwordChanged: "há 1 mês",
+  stats: { posts: 0, likes: 0, comments: 48 },
+};
+
+// Quem está logado enquanto não há login de verdade: troque para "player"
+// para ver o app como jogadora (Marina) ou "developer" para ver como
+// desenvolvedor (Lumen Studio). O next dev atualiza na hora.
+const DEMO_ROLE: UserRole = "developer";
+
+export const CURRENT_USER: CurrentUser =
+  DEMO_ROLE === "developer" ? LUMEN_STUDIO_USER : MARINA;
 
 export type FollowedDeveloper = Person & {
   href: string;
@@ -423,7 +444,8 @@ const person = ({ name, initials, tone }: Developer): Person => ({
 
 /** Desenvolvedores que o usuário segue (barra lateral, perfil). */
 export const FOLLOWING: FollowedDeveloper[] = PLATFORM_DEVELOPERS.filter(
-  (item) => item.following,
+  // Logado como estúdio, ele não aparece entre os que segue.
+  (item) => item.following && item.name !== CURRENT_USER.name,
 ).map((item) => ({
   ...person(item),
   href: item.href,
@@ -491,7 +513,7 @@ const POST_DETAILS: Record<string, PostDetails> = {
     comments: [
       {
         id: "c1",
-        author: CURRENT_USER,
+        author: MARINA,
         minutesAgo: 150,
         body: "Aconteceu comigo também, sempre na transição da fase 2 para a 3.",
         likes: 18,
@@ -509,7 +531,7 @@ const POST_DETAILS: Record<string, PostDetails> = {
     comments: [
       {
         id: "c1",
-        author: CURRENT_USER,
+        author: MARINA,
         minutesAgo: 1440,
         body: "Aqui no notebook acontece o mesmo. No modo janela as legendas voltam.",
         likes: 9,
@@ -520,7 +542,7 @@ const POST_DETAILS: Record<string, PostDetails> = {
     comments: [
       {
         id: "c1",
-        author: CURRENT_USER,
+        author: MARINA,
         minutesAgo: 2880,
         body: "Seria ótimo se mostrasse também em qual andar cada inimigo aparece.",
         likes: 27,
@@ -567,12 +589,13 @@ export const MY_COMMENTS: MyComment[] = [
   )
   .sort((a, b) => a.minutesAgo - b.minutesAgo);
 
-export const MY_POSTS: FeedPost[] = [
+// Publicações de exemplo da Marina.
+const MARINA_POSTS: FeedPost[] = [
   FEED_POSTS[0],
   {
     id: "gravidade-musical",
     baseId: "gravidade-musical",
-    author: CURRENT_USER,
+    author: MARINA,
     timeLabel: "há 2 semanas",
     category: "idea",
     title: "Plataforma 2D em que a gravidade muda com a música",
@@ -584,7 +607,7 @@ export const MY_POSTS: FeedPost[] = [
   {
     id: "legendas-tela-cheia",
     baseId: "legendas-tela-cheia",
-    author: CURRENT_USER,
+    author: MARINA,
     timeLabel: "há 1 mês",
     category: "complaint",
     title: "Legendas somem quando o jogo está em tela cheia",
@@ -594,6 +617,11 @@ export const MY_POSTS: FeedPost[] = [
     comments: 9,
   },
 ];
+
+/** Publicações do usuário logado (como desenvolvedor, nenhuma por enquanto). */
+export const MY_POSTS: FeedPost[] = MARINA_POSTS.filter(
+  (post) => post.author.name === CURRENT_USER.name,
+);
 
 /** Desenvolvedor da plataforma pelo nome. */
 export function getDeveloper(name: string) {
@@ -646,7 +674,7 @@ const RECENCY = [
 ];
 
 export function getPost(id: string) {
-  const post = [...FEED_POSTS, ...MY_POSTS, ...GAME_ONLY_POSTS].find(
+  const post = [...FEED_POSTS, ...MARINA_POSTS, ...GAME_ONLY_POSTS].find(
     (item) => item.id === id,
   );
   if (!post) return undefined;
