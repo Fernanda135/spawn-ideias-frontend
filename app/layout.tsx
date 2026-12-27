@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Manrope } from "next/font/google";
+import Script from "next/script";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
@@ -29,7 +30,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        {/* Useberry: grava as sessões dos testes de usabilidade feitos pelo
+            endereço do site. Tire quando os testes acabarem. */}
+        <Script
+          src="https://api.useberry.com/integrations/liveUrl/scripts/useberryScript.js"
+          strategy="afterInteractive"
+        />
+      </body>
     </html>
   );
 }
